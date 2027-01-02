@@ -247,9 +247,14 @@ input[type=time]::-webkit-date-and-time-value{text-align:left}
 .kind dl{margin:8px 0 0}.kind dl div{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:9px 0;border-top:2px dotted #E4D3C8}.kind dl div:first-child{margin-top:4px}.kind dt{font-size:14px;color:#7B5A62;line-height:1.6}.kind dd{margin:0;font-size:15px;line-height:1.45}.kind dd b{display:block;font-weight:600;font-size:16px}
 #roomBody>.kind{margin-top:22px}#roomBody>.kind summary{grid-template-columns:1fr 22px}#roomBody>.more{margin-top:14px}
 .wheel{display:block;width:min(100%,320px);height:auto;margin:8px auto 2px}.legend{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;font-size:14px!important}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #4B2230;margin-right:5px;vertical-align:-1px}
+.seven{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.seven small{text-align:center;font-weight:600}.seven span{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:14px;line-height:1.3;white-space:nowrap}.seven b{flex:none;width:30px;height:30px;border-radius:50%;text-align:center;font:800 17px/30px var(--round)}
+.bases{display:grid;grid-template-columns:24px repeat(7,1fr);margin-top:12px;background:#FFFBF5;border-radius:16px;padding:8px 6px;text-align:center;font:600 14px/24px var(--body)}.bases i{font-style:normal;color:#7B5A62;font-weight:500}
+.houses{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(84px,auto);gap:4px;margin:12px -6px 0}.houses>div{background:#FFFBF5;border-radius:12px;padding:5px 2px 6px;text-align:center;min-width:0}.houses small{font-size:13px;line-height:1.3;margin-bottom:2px}.houses span{display:block;font:600 13px/1.4 var(--body)}.whole,.houses span{white-space:nowrap}.houses .mid span{white-space:normal}.houses .small{color:#7B5A62;font-weight:500}.houses .up{color:#1B6239;font-weight:700}.houses .down{color:#B3202F;font-weight:700}.houses .life{background:#F8B4B4}.houses .now{background:#F8DA78}.houses .life small,.houses .now small{color:#4B2230}
+.houses>.mid{grid-area:2/2/4/4;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center}.houses .mid svg{width:52px;height:50px;margin-bottom:6px}.houses .mid span{font-size:14px}
 .pillars{display:flex;gap:8px;margin-top:12px}.pillars div{flex:1;text-align:center}.pillars b{display:block;border-radius:16px;font:700 30px/1.2 "PingFang TC","Noto Sans TC",sans-serif;padding:8px 0 6px;margin-top:6px}.pillars i{display:block;font:600 14px/1.3 var(--body)}
 .tcard{display:block;width:132px;margin:12px auto 4px;transform:rotate(-2deg)}.tcard svg{display:block;width:100%;height:auto}
-@media (max-width:359px){.twelve{gap:5px}.kind{padding:0 12px}.kind dl div{grid-template-columns:84px 1fr}.chips button{width:44px;height:44px;line-height:44px}}
+@media (max-width:359px){.twelve{gap:5px}.houses{gap:3px;margin:12px -9px 0}.houses>div{padding:5px 0 6px}.houses span{font-size:12px}.kind{padding:0 12px}.kind dl div{grid-template-columns:84px 1fr}.chips button{width:44px;height:44px;line-height:44px}}
 
 @media (max-height:835px),(max-height:880px) and (max-width:405px) and (display-mode:standalone){.grab{height:346px;padding-top:0}.brand{line-height:44px}.meta{height:28px}.meta .link{min-height:36px}.num,.one .num{height:124px;font-size:min(43cqw,164px)}.wd{font-size:40px}.pan{padding-top:22px;min-height:calc(100svh - 346px)}.say{min-height:72px}.say h1{font-size:28px;line-height:1.35}.say p{font-size:14.5px}.wear{margin-top:6px}.wear svg{width:46px;height:44px;margin-bottom:2px}.wear b{font-size:15px}.trail{top:70px;right:16px;width:96px;height:141px}.mini,.page:not(.one) .mini{top:78px;right:24px;width:64px}.trail.by{top:72px;right:100px;width:88px;height:129px}
 .cat.wave{width:146px}.cat.stand{width:158px}.cat.peek{width:166px;bottom:-19px}.cat.lie{width:241px;left:127px;bottom:-77px}.cat.belly{width:255px;left:114px;bottom:-22px}.long .cat.wave{width:117px}.long .cat.stand{width:124px}.long .cat.peek{width:130px;bottom:-15px}.long .cat.lie{width:194px;left:180px;bottom:-62px}
@@ -522,9 +527,19 @@ const Sky = (() => {
     mars: [1.52371034, .00001847, .0933941, .00007882, 1.84969142, -.00813131, -4.55343205, 19140.30268499, -23.94362959, .44441088, 49.55953891, -.29257343],
     jupiter: [5.202887, -.00011607, .04838624, -.00013253, 1.30439695, -.00183714, 34.39644051, 3034.74612775, 14.72847983, .21252668, 100.47390909, .20469106],
     saturn: [9.53667594, -.0012506, .05386179, -.00050991, 2.48599187, .00193609, 49.95424423, 1222.49362201, 92.59887831, -.41897216, 113.66242448, -.28867794],
+    uranus: [19.18916464, -.00196176, .04725744, -.00004397, .77263783, -.00242939, 313.23810451, 428.48202785, 170.9542763, .40805281, 74.01692503, .04240589],
+    neptune: [30.06992276, .00026291, .00859048, .00005105, 1.77004347, .00035372, -55.12002969, 218.45945325, 44.96476227, -.32241464, 131.78422574, -.00508664],
+    pluto: [39.48211675, -.00031596, .2488273, .0000517, 17.14001206, .00004818, 238.92903833, 145.20780515, 224.06891629, -.04062942, 110.30393684, -.01183482],
   };
+  // Jupiter and Saturn pull each other off those paths by up to 0.2 degrees. One letter for each half year from 1910: 0 is -0.30 degrees, each next letter adds 0.01
+  const PULL = { jupiter: 'uvwyzBDEFGGGFDCAzxwwwxyzABBBAzxvtqomlllnprtwyABCCCCAzxvsqponoprtvwxxxwwutssrrrrstvxzBCDDDCBAzxwvuttuvwyACDEFEECAzxvuttttuvwxzACDDDDCBAyxwvvvvwyzzAAzywuromkjijkmortvxzzAAzyxvsqnmkkklnprstuutsrqponmmnnprtvxyzAAzyxvutrqpppqstvxzABBAzxwusrqqqqqrsuvwyzzAAzywvutsrsstuvwwwwvtromkiggghjlnprtuvwwvvtrpmkihhhikl', saturn: 'aaaaaaaabbcdefghijklmmmmmnnnoopqrrsttuuvvvvvwwwwxxxyyzzzAAAAAzzyyxxxxxxxxxwwwvvutsrqqponmllkkkjjjjjjiiihhhhhhhhhhhhhhhhghhhhhhiijkklmopqrsstttttttttuuvwwxyyyzzzAAAABBCCCDEEFGGHIIIIIIIIIIIIIIJJJKKJJJIHGFEDCBAzyxwvvuuttsrrqqpoonnnnnmmmmmmnnnnooppqrstuvxyzBCDEFFGGFFFFEEEFFFFFFFFFFFFFFFFGGGHIIJKLNOPQRSSTT' };
+  const code = c => '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c);
+  function pull(name, t) {
+    const q = PULL[name], x = (t + 32872) / 182.625, i = Math.floor(x); if (!q || i < 0 || i > q.length - 2) return 0;
+    return ((code(q[i]) * (i + 1 - x) + code(q[i + 1]) * (x - i)) - 30) / 100;
+  }
   function helio(name, T) {
-    const q = EL[name], [a, e, I, L, w, N] = [0, 2, 4, 6, 8, 10].map(i => q[i] + q[i + 1] * T), M = mod(L - w + 180, 360) - 180;
+    const q = EL[name], [a, e, I, L, w, N] = [0, 2, 4, 6, 8, 10].map(i => q[i] + q[i + 1] * T), M = mod(L + pull(name, T * 36525) - w + 180, 360) - 180;
     let E = M + e / R * sin(M); for (let i = 0; i < 6; i++) E += (M - E + e / R * sin(E)) / (1 - e * cos(E));
     const x = a * (cos(E) - e), y = a * Math.sqrt(1 - e * e) * sin(E), p = w - N;
     return [(cos(p) * cos(N) - sin(p) * sin(N) * cos(I)) * x + (-sin(p) * cos(N) - cos(p) * sin(N) * cos(I)) * y, (cos(p) * sin(N) + sin(p) * cos(N) * cos(I)) * x + (-sin(p) * sin(N) + cos(p) * cos(N) * cos(I)) * y];
@@ -535,12 +550,19 @@ const Sky = (() => {
     return mod(L + A.reduce((s, [d, m, a, f, k]) => s + k * sin(d * D2 + m * S + a * M + f * F), 0), 360);
   }
   const node = t => mod(125.04452 - 1934.136261 * t / 36525, 360); // Rahu, the mean node
+  function trueNode(t) { // the node with its swing, as Human Design uses it
+    const T = t / 36525, D2 = 297.8501921 + 445267.1114034 * T, S = 357.5291092 + 35999.0502909 * T, M = 134.9633964 + 477198.8675055 * T, F = 93.272095 + 483202.0175233 * T;
+    return mod(node(t) - 1.4979 * sin(2 * (D2 - F)) - .15 * sin(S) - .1226 * sin(2 * D2) + .1176 * sin(2 * F) - .0801 * sin(2 * (M - F)), 360);
+  }
   function lon(name, t) {
-    if (name === 'moon') return moon(t);
     if (name === 'rahu') return node(t);
     if (name === 'ketu') return mod(node(t) + 180, 360);
-    const T = t / 36525, e = helio('earth', T), p = name === 'sun' ? [0, 0] : helio(name, T);
-    return mod(Math.atan2(p[1] - e[1], p[0] - e[0]) / R + 1.396971 * T, 360);
+    if (name === 'node') return trueNode(t);
+    t += Math.min(69, Math.max(21, 64 + .0015 * t)) / 86400; // the even clock of the planets against our clock, in seconds
+    const T = t / 36525, wobble = -.00478 * sin(125 - 1934.136 * T);
+    if (name === 'moon') return mod(moon(t) + wobble, 360);
+    const e = helio('earth', T), p = name === 'sun' ? [0, 0] : helio(name, T);
+    return mod(Math.atan2(p[1] - e[1], p[0] - e[0]) / R + 1.396971 * T + wobble - (name === 'sun' ? .00569 : 0), 360); // the sun is seen where it stood 8 minutes ago
   }
   // the degree of the zodiac coming up in the east, for a place (north, east)
   function rising(t, lat, east) {
@@ -558,6 +580,90 @@ const Sky = (() => {
   return { at, lon, rising, star, sign, backward, PLACES };
 })();
 if (typeof module !== 'undefined') module.exports = Sky;
+// Three kinds that need their own calendars and tables: the Thai seven numbers, Zi Wei and Human Design. Rules and sources: SOURCES.md
+const Deep = (() => {
+  const inNode = typeof Duang === 'undefined';
+  const D = inNode ? require('./calc.js') : Duang, S = inNode ? require('./sky.js') : Sky;
+  const mod = (a, n) => ((a % n) + n) % n;
+
+  // ---- the Thai lunar calendar, 1914 to 2060: years with a longer month 7, and years with month 8 twice ----
+  const LONG7 = [1914, 1917, 1925, 1929, 1933, 1936, 1945, 1949, 1952, 1957, 1963, 1970, 1973, 1979, 1987, 1990, 1997, 2000, 2005, 2009, 2016, 2020, 2025, 2032, 2035, 2041, 2046, 2052, 2055, 2058];
+  const TWICE8 = [1915, 1918, 1920, 1923, 1926, 1928, 1931, 1934, 1937, 1939, 1942, 1944, 1947, 1950, 1953, 1956, 1958, 1961, 1964, 1966, 1969, 1972, 1975, 1977, 1980, 1983, 1985, 1988, 1991, 1993, 1996, 1999, 2002, 2004, 2007, 2010, 2012, 2015, 2018, 2021, 2023, 2026, 2029, 2031, 2034, 2037, 2040, 2043, 2045, 2048, 2050, 2053, 2056, 2059];
+  function thai(dt) { // month 1 to 12 and the day in it, and the year whose animal counts: it changes at month 5
+    let left = D.jdn(dt) - D.jdn({ y: 1913, m: 11, d: 28 }), y = 1914;
+    for (; ; y++) {
+      const months = [29, 30, 29, 30, 29, 30, LONG7.includes(y) ? 30 : 29, 30, ...TWICE8.includes(y) ? [30] : [], 29, 30, 29, 30];
+      for (let i = 0; i < months.length; i++) {
+        if (left < months[i]) { const month = i < 8 ? i + 1 : i + 13 - months.length; return { month, day: left + 1, year: month < 5 ? y - 1 : y }; }
+        left -= months[i];
+      }
+    }
+  }
+  // ---- seven numbers in nine rows ----
+  const WATCH = [1, 6, 4, 2, 7, 5, 3]; // the order of the watches of the day
+  function seven(b) {
+    const dt = b.t && D.hour(b) < 6 ? D.plusDays(b, -1) : b, moon = thai(dt), run = k => Array.from({ length: 7 }, (_, i) => (k + i) % 7 + 1), cut = n => mod(n - 1, 7) + 1;
+    const r = [run(D.weekday(dt)), run((moon.month - 1) % 7), run(mod(moon.year - 4, 12) % 7)];
+    r.push(r[0].map((_, i) => r[0][i] + r[1][i] + r[2][i]));
+    r.push(r[3].map(cut)); r.push(r[4].map(x => cut(x * 2))); r.push(r[5].map(x => cut(x * 2)));
+    const walk = from => Array.from({ length: 7 }, (_, i) => WATCH[mod(WATCH.indexOf(from) + i, 7)]);
+    r.push(walk(r[4][0])); r.push(walk(cut(r[4][6] + r[7][6])).reverse());
+    return { rows: r, moon };
+  }
+
+  // ---- the Chinese lunar calendar, 1914 to 2060. Four letters a year: leap month and its length, then the long months ----
+  const LUNAR = 'bd250b540d6a4ada095bf49704970a4bab4b06a506d49ab502b60957452f0497c6560d4a0ea5b6a905ad02b6786e092efc8d0c950d4add8a0b55056a9a5b025d092d4d2b0a95eb5506ca0b55b53504da0a5b7457052bga9a0e9506aacaea0ab504b68aae0a5705266f260d95e5b5056a096da4dd04ad0a4d8d4d0d25gd550b540b6ad95a095b049b8a970a4bkb2706a506d4caf40ab60957a4af0497064b674a0ea5g6b505ac0ab6a96d092e0c968d950d4a0da54755056aeabb025d092dacab0a950b4a8baa0ad5i55d04ba0a5bd517052b0a93879506aa0ad545b504b6ca6e0a4e0d26aea60d5305aa676a096dm4af04ad0a4ddd0b0d250d52add40b5a056d455b049bea570a4b0aa5bb2506d20ada74b60937g49f0497064bd68a0ea506b29a6c0aae092e';
+  function lunar(dt) {
+    let left = D.jdn(dt) - D.jdn({ y: 1914, m: 1, d: 26 }), y = 1914;
+    for (; ; y++) {
+      const q = LUNAR.substr((y - 1914) * 4, 4), leap = parseInt(q[0], 36), bits = parseInt(q.slice(1), 16);
+      for (let m = 1; m < 13; m++) {
+        const n = 29 + (bits >> (12 - m) & 1); if (left < n) return { y, m, d: left + 1, leap: false }; left -= n;
+        if (leap >> 1 === m) { const k = 29 + (leap & 1); if (left < k) return { y, m, d: left + 1, leap: true }; left -= k; }
+      }
+    }
+  }
+  // ---- Zi Wei. Houses are numbered by their branch, 0 is the Rat ----
+  const NAYIN = [4, 6, 3, 5, 4, 6, 2, 5, 4, 3, 2, 5, 6, 3, 2, 4, 6, 3, 5, 4, 6, 2, 5, 4, 3, 2, 5, 6, 3, 2]; // size of the element of each pair in the cycle of sixty: water 2, wood 3, metal 4, earth 5, fire 6
+  const STARS = ['ziwei', 'tianji', 'taiyang', 'wuqu', 'tiantong', 'lianzhen', 'tianfu', 'taiyin', 'tanlang', 'jumen', 'tianxiang', 'tianliang', 'qisha', 'pojun', 'zuofu', 'youbi', 'wenchang', 'wenqu'];
+  const FOUR = ['5 13 3 2', '1 11 0 7', '4 1 16 5', '7 4 1 9', '8 7 15 1', '3 8 11 17', '2 3 7 4', '9 2 17 16', '11 0 14 3', '13 9 7 8'].map(s => s.split(' ').map(Number)); // by stem: gain, power, fame, knot
+  const firstStem = stem => (stem % 5 * 2 + 2) % 10; // stem of the Tiger month or house
+  function ziwei(b) {
+    const h = D.hour(b), q = lunar(h >= 23 ? D.plusDays(b, 1) : b), k = Math.floor((h + 1) / 2) % 12, m = q.leap && q.d > 15 ? q.m + 1 : q.m, d = q.d, stem = mod(q.y - 4, 10);
+    const life = mod(1 + m - k, 12), body = mod(1 + m + k, 12), stemOf = br => (firstStem(stem) + mod(br - 2, 12)) % 10, s = stemOf(life);
+    let n = 0; while (n % 10 !== s || n % 12 !== life) n++;
+    const size = NAYIN[n >> 1], c = Math.ceil(d / size), r = c * size - d, zw = mod(1 + c + (r % 2 ? -r : r), 12), fu = mod(4 - zw, 12);
+    const at = [...[0, -1, -3, -4, -5, -8].map(x => mod(zw + x, 12)), ...[0, 1, 2, 3, 4, 5, 6, 10].map(x => mod(fu + x, 12)), mod(3 + m, 12), mod(11 - m, 12), mod(10 - k, 12), mod(4 + k, 12)];
+    return { life, body, size, at, four: FOUR[stem], month: m, hour: k, year: q.y };
+  }
+  function ziweiMonth(z, dt) { // the house of a month: from the house of the year back to the month of birth, then on by the hour
+    const q = lunar(dt), m = q.leap && q.d > 15 ? q.m + 1 : q.m, year = mod(q.y - 4, 12), house = mod(year - (z.month - 1) + z.hour + m - 1, 12);
+    return { year, house, four: FOUR[(firstStem(mod(q.y - 4, 10)) + m - 1) % 10] };
+  }
+
+  // ---- Human Design: 64 gates of 5.625 degrees, six lines in each ----
+  const WHEEL = [41, 19, 13, 49, 30, 55, 37, 63, 22, 36, 25, 17, 21, 51, 42, 3, 27, 24, 2, 23, 8, 20, 16, 35, 45, 12, 15, 52, 39, 53, 62, 56, 31, 33, 7, 4, 29, 59, 40, 64, 47, 6, 46, 18, 48, 57, 32, 50, 28, 44, 1, 43, 14, 34, 9, 5, 26, 11, 10, 58, 38, 54, 61, 60]; // from 2 degrees of Aquarius
+  const CHANNELS = '64-47HA 61-24HA 63-4HA 17-62AT 43-23AT 11-56AT 16-48TN 20-57TN 20-34TS 20-10TG 31-7TG 8-1TG 33-13TG 45-21TE 35-36TP 12-22TP 32-54NR 28-38NR 57-34NS 50-27NS 18-58NR 10-34GS 15-5GS 2-14GS 46-29GS 10-57GN 25-51GE 59-6SP 42-53SR 3-60SR 9-52SR 26-44EN 40-37EP 49-19PR 55-39PR 30-41PR'
+    .split(' ').map(s => { const [, a, b, c] = s.match(/(\d+)-(\d+)(..)/); return { gates: [+a, +b], ends: [...c] }; }); // H head, A mind, T throat, G self, E will, S sacral, N spleen, P feelings, R root
+  const gate = l => { const x = mod(l - 302, 360) / 5.625, i = Math.floor(x); return { gate: WHEEL[i], line: Math.floor(x % 1 * 6) + 1 }; };
+  const BODIES = ['sun', 'moon', 'node', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+  const points = t => BODIES.flatMap(n => { const l = S.lon(n, t); return n === 'sun' || n === 'node' ? [gate(l), gate(l + 180)] : [gate(l)]; });
+  function design(t) { // the moment the sun stood 88 degrees earlier
+    const goal = S.lon('sun', t) - 88; let x = t - 89;
+    for (let i = 0; i < 6; i++) x -= (mod(S.lon('sun', x) - goal + 180, 360) - 180) / .9856;
+    return x;
+  }
+  function human(t) {
+    const born = points(t), before = points(design(t)), has = new Set([...born, ...before].map(x => x.gate));
+    const channels = CHANNELS.filter(c => c.gates.every(g => has.has(g))), centres = new Set(channels.flatMap(c => c.ends));
+    const reach = from => { const seen = new Set([...from].filter(c => centres.has(c))); for (const c of seen) for (const ch of channels) if (ch.ends.includes(c)) ch.ends.forEach(e => seen.add(e)); return seen.has('T'); };
+    const moved = reach('SEPR'), type = !centres.size ? 4 : centres.has('S') ? (moved ? 1 : 0) : moved ? 3 : 2; // generator, manifesting generator, projector, manifestor, reflector
+    const authority = !centres.size ? 'moon' : [...'PSNE'].find(c => centres.has(c)) || (centres.has('G') ? 'G' : 'mind');
+    return { type, authority, profile: [born[0].line, before[0].line], channels, centres, born, before };
+  }
+  return { thai, seven, lunar, ziwei, ziweiMonth, human, design, gate, CHANNELS, STARS };
+})();
+if (typeof module !== 'undefined') module.exports = Deep;
 // The 22 big tarot cards: which card a person gets, what it says, and its picture with the cat.
 // A date is {y,m,d}, Christian year. Method and sources: see SOURCES.md
 const Tarot = (() => {
@@ -746,11 +852,11 @@ const More = (() => {
   return { lunar, offDay, funDay, OFF, FUN, KNOWN, next, falls, pair, together, answer };
 })();
 if (typeof module !== 'undefined') module.exports = More;
-// Ten kinds of astrology for one person, and a fortune for each month made from eight of them.
+// Thirteen kinds of astrology for one person, and a fortune for each month made from nine of them.
 // A birthday is {y,m,d,t,place}: t is 'HH:MM' or missing, place is a Thai province or 'abroad'. Rules and sources: SOURCES.md
 const Astro = (() => {
   const inNode = typeof Duang === 'undefined';
-  const D = inNode ? require('./calc.js') : Duang, S = inNode ? require('./sky.js') : Sky, T = inNode ? require('./tarot.js') : Tarot;
+  const D = inNode ? require('./calc.js') : Duang, S = inNode ? require('./sky.js') : Sky, T = inNode ? require('./tarot.js') : Tarot, P = inNode ? require('./deep.js') : Deep;
   const mod = (a, n) => ((a % n) + n) % n;
   const SIGNS = D.SIGNS, MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   const exact = b => !!b.t && b.place !== 'abroad'; // only then is the sky at the minute of birth known
@@ -830,6 +936,70 @@ const Astro = (() => {
     const t = at(b), [, lat, east] = spot(b), put = name => S.sign(S.star(S.lon(name, t), t));
     return { rise: exact(b) ? S.sign(S.star(S.rising(t, lat, east), t)) : null, at: ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu'].map(put) };
   }
+  // ---- Thai seven numbers: a number is a planet, 1 the sun to 7 Saturn ----
+  const BASE = [['อัตตะ', 'หินะ', 'ธานัง', 'ปิตา', 'มาตา', 'โภคา', 'มัชฌิมา'], ['ตนุ', 'กดุมภะ', 'สหัชชะ', 'พันธุ', 'ปุตตะ', 'อริ', 'ปัตนิ'], ['มรณะ', 'ศุภะ', 'กัมมะ', 'ลาภะ', 'พยายะ', 'ทาสา', 'ทาสี']];
+  const ABOUT = [['ตัวเอง', 'เรื่องจุกจิก', 'เงินทอง', 'พ่อ', 'แม่', 'ทรัพย์สิน', 'ความพอดี'], ['ตัวเอง', 'เงินเก็บ', 'เพื่อน', 'ญาติ', 'ลูกหลาน', 'อุปสรรค', 'คนรัก'], ['การเริ่มใหม่', 'เรื่องมงคล', 'การงาน', 'โชคลาภ', 'เรื่องกวนใจ', 'คนช่วยงาน', 'คนช่วยงาน']];
+  const ASK = [ // topic, row and place of its house, and what each of the seven planets says there
+    ['ตัวตน', 1, 0, ['ชอบเป็นตัวของตัวเอง มีศักดิ์ศรี', 'ใจอ่อน เข้าใจคนเร็ว', 'ใจสู้ ตัดสินใจไว', 'ช่างพูด ช่างคิด', 'มีเหตุผล คนชอบมาปรึกษา', 'มีเสน่ห์ รักสนุก', 'คิดนาน อดทนกว่าใคร']],
+    ['เงิน', 1, 1, ['เงินมากับชื่อเสียงและผู้ใหญ่', 'เงินเข้าออกเหมือนน้ำ แบ่งเก็บก่อนใช้', 'เงินมาจากความขยัน ได้เร็วใช้เร็ว', 'เงินมาจากการพูดและค้าขาย', 'เงินมาจากความรู้ เก็บได้เรื่อยๆ', 'เงินมาจากงานสวยงาม หมดกับของสวยงาม', 'เงินมาช้าแต่อยู่นาน']],
+    ['งาน', 2, 2, ['งานที่ได้นำคนและมีคนเห็น', 'งานดูแลคน งานบริการ', 'งานที่ได้ลงมือ แข่งขัน ใช้แรง', 'งานสื่อสาร ขาย เขียน', 'งานสอน ให้คำปรึกษา กฎหมาย', 'งานศิลปะ ความงาม อาหาร', 'งานที่ใช้ความอดทน ที่ดิน ระบบใหญ่']],
+    ['ความรัก', 1, 6, ['คู่เป็นคนมั่นใจ อยากให้ยอมรับ', 'คู่อ่อนโยน ขี้น้อยใจนิดหน่อย', 'คู่ใจร้อนแต่จริงใจ', 'คู่คุยสนุก อย่าหยุดคุยกัน', 'คู่เป็นผู้ใหญ่ ให้คำแนะนำดี', 'คู่มีเสน่ห์ รักหวาน', 'คู่จริงจัง รักช้าแต่ยาว']],
+    ['สุขภาพ', 2, 4, ['ดูแลสายตาและหัวใจ', 'ดูแลท้องและการนอน', 'ระวังของมีคมและไข้', 'พักสมอง อย่าคิดก่อนนอน', 'ระวังน้ำหนักและของหวาน', 'ดูแลคอ ไต และน้ำในตัว', 'ดูแลกระดูก เข่า และหลัง']],
+  ];
+  function seven(b) {
+    const { rows, moon } = P.seven(b);
+    const list = ASK.map(([topic, row, k, says]) => {
+      const n = rows[row][k], met = [0, 1, 2].filter(r => r !== row).map(r => [r, rows[r].indexOf(n)]);
+      const ties = [...new Set(met.map(([r, i]) => ABOUT[r][i]))].filter(x => x !== 'ตัวเอง' || topic !== 'ตัวตน');
+      return [topic, `เลข ${n} ${PLANET[n - 1]}`, says[n - 1] + (ties.length ? ` โยงกับ${ties.join('และ')}` : '')];
+    });
+    return { rows, moon, list };
+  }
+
+  // ---- Zi Wei: twelve houses counted back from the house of life ----
+  const PART = ['ชีวิต', 'พี่น้อง', 'คู่ครอง', 'ลูก', 'เงิน', 'สุขภาพ', 'เดินทาง', 'เพื่อน', 'งาน', 'บ้าน', 'ความสุข', 'พ่อแม่'];
+  const AGAIN = ['จั่วฝู่', 'โย่วปี้', 'เหวินชาง', 'เหวินชวี']; // four small helpers, after the fourteen main stars
+  const ZW = [ // name, the person, work, money, love
+    ['จื่อเวย', 'มีมาดผู้นำ รักศักดิ์ศรี คนเกรงใจ', 'เหมาะคุมทีมหรือเป็นเจ้าของเอง', 'เงินมาพร้อมตำแหน่ง', 'คู่มีมาด อยากให้เกียรติกัน'], ['เทียนจี', 'หัวไว ช่างวางแผน คิดไม่หยุด', 'เหมาะงานวางแผนและแก้ปัญหา', 'เงินมาจากไอเดีย', 'คู่ฉลาด คุยกันรู้เรื่อง'],
+    ['ไท่หยาง', 'ใจกว้าง ให้ก่อนรับ เปิดเผย', 'เหมาะงานที่เจอคนเยอะ', 'เงินเข้าดีแต่ใจกว้างเกินไป', 'คู่ใจกว้าง ดูแลเก่ง'], ['อู่ชวี', 'ตรง เด็ดขาด เอาจริงกับงาน', 'เหมาะงานการเงินและลงมือจริง', 'หาเงินเก่ง เก็บเงินได้', 'คู่พูดตรง รักด้วยการกระทำ'],
+    ['เทียนถง', 'ใจเย็น รักสบาย ยิ้มง่าย', 'เหมาะงานบริการ บรรยากาศดี', 'เงินพอใช้ ไม่ค่อยเดือดร้อน', 'คู่อ่อนโยน อยู่ด้วยแล้วสบาย'], ['เหลียนเจิน', 'มีเสน่ห์ รักแรง มีหลักของตัวเอง', 'เหมาะงานที่ใช้กฎหรือใช้เสน่ห์', 'เงินมาเป็นช่วง ต้องมีวินัย', 'รักเข้มข้น ต้องไว้ใจกัน'],
+    ['เทียนฝู่', 'มั่นคง รอบคอบ เป็นที่พึ่งของคน', 'เหมาะงานบริหารและดูแลทรัพย์', 'เก็บเงินอยู่ มีเงินสำรอง', 'คู่มั่นคง พึ่งพาได้'], ['ไท่อิน', 'ละเอียดอ่อน รักบ้าน มีรสนิยม', 'เหมาะงานเบื้องหลังและงานศิลป์', 'เงินค่อยๆ พอก บ้านและที่ดินดี', 'คู่อ่อนหวาน รักบ้าน'],
+    ['ทานหลาง', 'อยากรู้อยากลอง เข้าสังคมเก่ง', 'เหมาะงานบันเทิง ขาย พบปะคน', 'เงินมาหลายทาง ออกหลายทาง', 'คู่มีเสน่ห์ รักสนุก'], ['จวี้เหมิน', 'ช่างสงสัย พูดเก่ง มองเห็นจุดพลาด', 'เหมาะงานที่ใช้คำพูดและการค้นคว้า', 'เงินมาจากปากและความรู้', 'คุยกันตรงๆ แล้วจะรักกันยาว'],
+    ['เทียนเซี่ยง', 'ยุติธรรม แต่งตัวดี เป็นมือขวาที่ดี', 'เหมาะงานประสานและงานเอกสาร', 'เงินนิ่ง ใช้อย่างมีแบบแผน', 'คู่เอาใจใส่ รักความเรียบร้อย'], ['เทียนเหลียง', 'เป็นผู้ใหญ่เกินวัย ชอบปกป้องคน', 'เหมาะงานดูแล ให้คำปรึกษา แพทย์', 'ไม่โลภ แต่มีคนช่วยยามคับขัน', 'คู่เป็นผู้ใหญ่ ดูแลกันดี'],
+    ['ชีซา', 'กล้า รักอิสระ ไม่ชอบให้ใครสั่ง', 'เหมาะงานท้าทาย ลุยเดี่ยวได้', 'เงินมาเป็นก้อน มีขึ้นมีลง', 'รักเร็ว ต้องให้พื้นที่กัน'], ['พั่วจวิน', 'กล้ารื้อของเก่า สร้างของใหม่', 'เหมาะงานบุกเบิกและเปลี่ยนระบบ', 'ใช้เงินเก่ง ควรมีคนช่วยเก็บ', 'ความรักเปลี่ยนเราไปเลย'],
+  ];
+  const starName = i => i < 14 ? ZW[i][0] : AGAIN[i - 14];
+  const TWELVE = [ // what it means when a year or a month lands on each house: text, then work, money, love, health
+    ['เริ่มต้นใหม่ ได้ดูแลตัวเอง', [.3, .1, .1, .3]], ['พี่น้องและเพื่อนสนิทเข้ามามีบทบาท', [.1, -.2, .2, 0]], ['เรื่องคู่เป็นเรื่องใหญ่', [-.1, 0, .6, 0]], ['มีไอเดียใหม่ เรื่องเด็กและความสนุก', [.2, 0, .3, .1]], ['เรื่องเงินมาอยู่ตรงหน้า', [.2, .6, -.1, 0]], ['ร่างกายขอให้พัก', [-.2, -.1, -.1, -.5]],
+    ['ได้ออกไปข้างนอก เจอที่ใหม่คนใหม่', [.3, .1, .1, -.1]], ['คนรอบตัวเยอะ เลือกคบให้ดี', [.1, -.2, .1, -.1]], ['งานเด่นกว่าเรื่องอื่น', [.6, .2, -.2, -.2]], ['เรื่องบ้าน ย้าย ซ่อม จัดของ', [-.1, .2, .2, .1]], ['ได้พักใจ ทำสิ่งที่ชอบ', [-.2, -.1, .2, .5]], ['ผู้ใหญ่และเอกสารสำคัญ', [.2, .1, -.1, .1]],
+  ];
+  const partOf = (from, house) => mod(from - house, 12);
+  const TO = { 8: 0, 4: 1, 2: 2, 5: 3 }; // the houses of work, money, love and health
+  function ziwei(b, today) {
+    const z = P.ziwei(b), main = h => z.at.slice(0, 14).flatMap((x, i) => x === h ? [i] : []), look = part => { const h = mod(z.life - part, 12), own = main(h); return own.length ? own : main(mod(h + 6, 12)); }; // an empty house borrows from the one across
+    const say = (part, col) => { const s = look(part); return [PART[part], s.map(starName).join(' '), ZW[s[0]][col]]; };
+    const self = look(0), turn = P.ziweiMonth(z, today), y = partOf(z.life, turn.year), where = i => `เรือน${PART[partOf(z.life, z.at[i])]}`;
+    return {
+      empty: !main(z.life).length, self, rows: [say(8, 2), say(4, 3), say(2, 4), ['ดาวให้โชค', starName(z.four[0]), `อยู่${where(z.four[0])} เรื่องนี้ได้มาง่ายกว่าคนอื่น`], ['ดาวติดปม', starName(z.four[3]), `อยู่${where(z.four[3])} เรื่องนี้ต้องใจเย็นที่สุด`], [`ปี${D.ANIMALS[turn.year]}นี้`, `เรือน${PART[y]}`, TWELVE[y][0]]],
+      houses: Array.from({ length: 12 }, (_, h) => ({ part: PART[partOf(z.life, h)], life: h === z.life, now: h === turn.year, stars: z.at.flatMap((x, i) => x === h ? [[starName(i), i < 14, z.four[0] === i ? 1 : z.four[3] === i ? -1 : 0]] : []) })),
+      centre: [`ธาตุ${['น้ำ', 'ไม้', 'ทอง', 'ดิน', 'ไฟ'][z.size - 2]}`, `เดือน ${z.month} จันทรคติจีน`],
+    };
+  }
+
+  // ---- Human Design ----
+  const KINDS = [['ผู้สร้าง', 'มีแรงทำเรื่องที่ชอบได้ทั้งวัน เรื่องที่ไม่ชอบจะเหนื่อยเร็วมาก', 'รอให้มีอะไรมาถาม แล้วตอบรับ', 'ท้องรู้สึกว่าเอาหรือไม่เอา เชื่อตรงนั้น'], ['ผู้สร้างสายไว', 'ทำหลายอย่างพร้อมกันได้ ข้ามขั้นตอนเก่ง', 'รอให้ใจตอบรับก่อน แล้วบอกคนรอบตัว', 'ทำเร็วได้ แต่อย่าลืมบอกคนที่เกี่ยว'], ['ผู้ชี้ทาง', 'มองคนและระบบออก แนะนำเก่ง ไม่ได้เกิดมาเพื่อทำงานทั้งวัน', 'รอคำเชิญในเรื่องใหญ่', 'คนเชิญแล้วคำแนะนำจะมีน้ำหนัก'], ['ผู้เริ่ม', 'เปิดเรื่องใหม่ได้เองไม่ต้องรอใคร', 'บอกก่อนลงมือ', 'บอกไว้ก่อน คนจะไม่ขวาง'], ['กระจกเงา', 'รับรู้บรรยากาศรอบตัวได้ชัด อยู่ที่ไหนสำคัญมาก', 'เรื่องใหญ่รอให้ครบรอบจันทร์', 'ใช้เวลาราว 28 วันก่อนตัดสินใจ']];
+  const DECIDE = { P: ['รอให้อารมณ์นิ่ง', 'นอนก่อนสักคืน อย่าตอบตอนดีใจหรือเสียใจมาก'], S: ['ฟังท้อง', 'คำตอบแรกของร่างกายมักถูก'], N: ['ฟังสัญชาตญาณ', 'มันบอกครั้งเดียวและเบามาก'], E: ['ถามว่าอยากได้จริงไหม', 'ถ้าใจไม่ได้อยาก อย่ารับปาก'], G: ['ฟังเสียงตัวเองตอนพูด', 'เล่าให้คนไว้ใจฟัง แล้วจะได้ยินคำตอบ'], mind: ['คุยกับหลายคน', 'เปลี่ยนที่นั่ง เปลี่ยนคนคุย แล้วจะชัดขึ้น'], moon: ['รอรอบจันทร์', 'ให้เวลาราว 28 วันกับเรื่องใหญ่'] };
+  const LINE = [null, 'ชอบรู้ให้ลึกก่อน', 'มีพรสวรรค์เงียบๆ ชอบอยู่คนเดียว', 'เรียนจากการลองผิดลองถูก', 'ได้ดีเพราะคนรู้จัก', 'คนชอบมาให้ช่วยแก้ปัญหา', 'ยิ่งโตยิ่งเป็นแบบอย่าง'];
+  const CENTRE = { H: 'แรงบันดาลใจ', A: 'ความคิด', T: 'การพูด', G: 'ตัวตน', E: 'ใจสู้', S: 'พลังงาน', N: 'สัญชาตญาณ', P: 'อารมณ์', R: 'แรงกดดัน' };
+  function human(b) {
+    const h = P.human(at(b)), [name, text, how, why] = KINDS[h.type], on = Object.keys(CENTRE).filter(c => h.centres.has(c));
+    const [p, q] = h.profile;
+    return {
+      name, text, rows: [['วิธีใช้ชีวิต', how, why], ['ตัดสินใจด้วย', ...DECIDE[h.authority]], [`โปรไฟล์ ${p}/${q}`, LINE[p], `อีกด้าน ${LINE[q]}`], ['มีในตัวเสมอ', on.length ? `${on.length} จาก 9 จุด` : 'ไม่มีจุดประจำ', on.length === 9 ? 'ครบทุกจุด ไม่ค่อยไหวตามใคร' : on.length ? 'จุดลงสีคือของคุณเอง จุดขาวรับมาจากคนรอบตัว' : 'เปลี่ยนไปตามคนรอบตัว'], ...h.channels.length ? [['เส้นที่ต่อครบ', h.channels.map(c => c.gates.join('/')).join(' '), 'เลขประตูสองฝั่งที่เชื่อมจุดเข้าหากัน']] : []],
+      body: { on, born: h.born.map(x => x.gate), before: h.before.map(x => x.gate) },
+    };
+  }
+
   const CLASH = { 6: 'ชงตรง ทำอะไรเผื่อแผนสองไว้', 0: 'ปีเดียวกับปีเกิด ชงร่วม ดูแลสุขภาพ', 3: 'ชงร่วม ระวังเรื่องเอกสารและคำพูด', 9: 'ชงร่วม ระวังเรื่องเอกสารและคำพูด' };
   function all(b, today) {
     const ok = exact(b), ask = b.place === 'abroad' && b.t ? 'ตอนนี้คำนวณส่วนนี้ได้เฉพาะคนเกิดในไทย' : '';
@@ -839,23 +1009,28 @@ const Astro = (() => {
     const now = solar(today, S.at(today)), born = four[0].branch, path = lifePath(b), star = nineStar(solar(b, t).year), m = maya(b), year = myYear(b, today.y), card = T.birth(b);
     const late = b.m < 5 && solar(b, t).year === b.y && D.jdn(b) < D.jdn({ y: b.y, m: 4, d: 13 });
     const st = ok ? mansion(b) : null, dash = ok ? dasha(b, today, 2) : null;
+    const num = seven(b), zw = b.t ? ziwei(b, today) : null, hd = ok ? human(b) : null, unsure = D.jdn(b) >= D.jdn({ y: 1944, m: 6, d: 1 }) && D.jdn(b) <= D.jdn({ y: 1945, m: 7, d: 31 });
     return [
       { id: 'taksa', name: 'ทักษาไทย', got: `คนวัน${PLANET[p]}`.replace('วันราหู', 'พุธกลางคืน'), text: BORN[p],
         rows: [['ดาวเสวยอายุ', `${PLANET[big.lord]} ถึง ${till(b, big.end)}`, RULE[big.lord]], ['ดาวแทรก', `${PLANET[sub.lord]} ถึง ${till(b, sub.end)}`, RULE[sub.lord]]],
         note: b.t && D.hour(b) < 6 ? 'เกิดก่อนหกโมงเช้า โหรไทยนับเป็นวันก่อนหน้า' : '' },
       { id: 'lagna', name: 'ลัคนาไทย', got: ok ? `ลัคนาราศี${SIGNS[chart.rise]}` : `อาทิตย์ราศี${say(sunTh)}`, text: ok ? LAGNA[chart.rise] : '', chart: ok ? chart : null, lock: !ok && (ask || 'ใส่เวลาเกิดแล้วจะรู้ลัคนาและเห็นดวงทั้งวง'),
         rows: ok ? [['อาทิตย์', `ราศี${say(sunTh)}`], ['จันทร์', `ราศี${SIGNS[chart.at[1]]}`]] : [], note: 'ไทยวัดราศีจากกลุ่มดาวจริง จึงมักไม่ตรงกับราศีฝรั่ง' },
+      { id: 'seven', name: 'เลข 7 ตัว', got: `วัน ${num.rows[0][0]} เดือน ${num.rows[1][0]} ปี ${num.rows[2][0]}`, text: '', numbers: num.rows, rows: num.list,
+        note: [!b.t && 'ถ้าเกิดก่อนหกโมงเช้า ใส่เวลาเกิดด้วยนะ เลขจะเปลี่ยน', unsure && 'ปฏิทินจันทรคติไทยช่วงกลางปี 2487 ถึงกลางปี 2488 ตำราไม่ตรงกัน เลขเดือนอาจต่างไปหนึ่งเดือน'].filter(Boolean).join(' ') },
       { id: 'west', name: 'ราศีสากล', got: `ราศี${say(sun)}`, text: sun.length > 1 ? 'เกิดวันที่อาทิตย์ย้ายราศีพอดี ใส่เวลาเกิดแล้วจะรู้แน่' : SUN[sun[0]],
         rows: [['ใจข้างใน', `จันทร์ราศี${say(moon)}`, moon.length > 1 ? 'วันเกิดคุณจันทร์ย้ายราศี ใส่เวลาเกิดแล้วจะรู้แน่' : MOON[moon[0]]], ...ok ? [['คนเห็นครั้งแรก', `ลัคนาราศี${SIGNS[rise]}`, RISE[rise]]] : []], lock: !ok && (ask || 'ใส่เวลาเกิดแล้วจะรู้ว่าคนเห็นคุณเป็นแบบไหน') },
       { id: 'veda', name: 'ฤกษ์อินเดีย', got: ok ? `ฤกษ์${STARS[st.i][0]}` : 'ต้องใช้เวลาเกิด', text: ok ? STARS[st.i][1] : '', lock: !ok && (ask || 'อินเดียดูจากจันทร์นาทีที่เกิด ใส่เวลาเกิดก่อนนะ'),
         rows: ok ? [['ทศาใหญ่', `${NAME[dash[0].lord]} ถึง ${till(b, dash[0].end)}`, LORD[dash[0].lord][1]], ['ทศาย่อย', `${NAME[dash[1].lord]} ถึง ${till(b, dash[1].end)}`, LORD[dash[1].lord][1]]] : [] },
       { id: 'bazi', name: 'ปาจื่อจีน', got: `ธาตุ${MASTER[me][0]}`, text: MASTER[me][1], pillars: four, count,
         rows: [['ธาตุที่มากสุด', EL[count.indexOf(Math.max(...count))]], [miss.length ? 'ธาตุที่ขาด' : 'ห้าธาตุ', miss.length ? miss.map(i => EL[i]).join(' ') : 'มีครบ', miss.length ? MISS[miss[0]] : 'สมดุลดี ไม่ต้องเติมอะไรเป็นพิเศษ']], lock: !b.t && 'ใส่เวลาเกิดแล้วจะได้เสาที่สี่ เสาของเวลา' },
+      { id: 'ziwei', name: 'จื่อเวย', got: zw ? `ดาว${zw.self.map(starName).join(' ')}` : 'ต้องใช้เวลาเกิด', text: zw ? ZW[zw.self[0]][1] : '', houses: zw?.houses, centre: zw?.centre, rows: zw ? zw.rows : [], lock: !zw && 'จื่อเวยวางสิบสองเรือนจากชั่วโมงเกิด ใส่เวลาเกิดก่อนนะ', note: zw?.empty ? 'เรือนชีวิตว่าง จึงอ่านจากดาวในเรือนตรงข้าม' : '' },
       { id: 'animal', name: 'นักษัตร', got: `ปี${D.ANIMALS[born]}`, text: ANIMAL[born], rows: [now.year, now.year + 1].map(y => { const c = CLASH[mod(y - 4 - born, 12)]; return [`ปี${D.ANIMALS[mod(y - 4, 12)]} ${y + 543}`, c ? 'ปีชง' : 'ไม่ชง', c || 'สบายใจได้ ไม่ต้องแก้ชง']; }),
         note: late ? `แบบจีนเปลี่ยนปีราว 4 กุมภาพันธ์ แบบไทยเปลี่ยนช้ากว่า บางตำรานับคุณเป็นปี${D.ANIMALS[mod(born - 1, 12)]}` : '' },
       { id: 'number', name: 'เลขศาสตร์', got: `เลขชีวิต ${path}`, text: PATH[path], rows: [[`เลขปี ${today.y + 543}`, String(year), YEAR[year]]] },
       { id: 'nine', name: 'ดาวเก้าดวง', got: `ดาว ${star} ${NINE[star][0]}`, text: NINE[star][1], rows: [['เดือนนี้อยู่', `ตำหนัก${PALACE[palace(star, nineMonth(now))][0]}`, PALACE[palace(star, nineMonth(now))][1]]] },
       { id: 'maya', name: 'มายา', got: `${m.tone} ${MAYA[m.sign][1]}`, text: MAYA[m.sign][2], rows: [['ชื่อมายา', `${m.tone} ${MAYA[m.sign][0]}`]] },
+      { id: 'human', name: 'ฮิวแมนดีไซน์', got: hd ? hd.name : 'ต้องใช้เวลาเกิด', text: hd ? hd.text : '', body: hd?.body, rows: hd ? hd.rows : [], lock: !hd && (ask || 'ต้องรู้ตำแหน่งดาวตอนเกิด ใส่เวลาเกิดก่อนนะ') },
       { id: 'tarot', name: 'ไพ่ประจำตัว', got: T.CARDS[card].th, text: T.CARDS[card].birth, card, rows: [] },
     ];
   }
@@ -894,6 +1069,11 @@ const Astro = (() => {
     const four = pillars(b), s = solar(mid, t), ms = (mod(s.year - 4, 10) % 5 * 2 + 2 + s.month) % 10, mb = (s.month + 2) % 12, me = four[2].stem, g = mod((ms >> 1) - (me >> 1), 5), c = [0, 0, 0, 0];
     add(c, GOD[g][0], .9); add(c, MEET[D.branchRelation(four[2].branch, mb)][0], .4);
     put('ปาจื่อจีน', `เดือน${GOD[g][1][ms % 2 === me % 2 ? 0 : 1]}`, GOD[g][2], c);
+    if (b.t) { // the house the month lands on, and where its good stars and its knot fall, counted from there
+      const z = P.ziwei(b), k = P.ziweiMonth(z, mid), part = partOf(z.life, k.house), a = TWELVE[part][1].map(x => x * .8);
+      k.four.forEach((star, i) => { const to = TO[partOf(k.house, z.at[star])]; if (to !== undefined) a[to] += [.7, .4, .3, -.7][i]; });
+      put('จื่อเวย', `เดือนนี้อยู่เรือน${PART[part]}`, TWELVE[part][0], a);
+    }
     const meet = MEET[D.branchRelation(four[0].branch, mb)];
     put('นักษัตร', `เดือน${D.ANIMALS[mb]}`, meet[1], meet[0].map(x => x * .8));
     const n = myMonth(b, y, m); put('เลขศาสตร์', `เลขเดือน ${n}`, NUM[n][1], NUM[n][0]);
@@ -907,7 +1087,7 @@ const Astro = (() => {
     [['น้อยใจกันง่าย ถามก่อนเดา', 'อย่าทะเลาะผ่านข้อความ เจอหน้าแล้วค่อยคุย', 'คนโสดยังไม่ต้องรีบ รักตัวเองไปก่อน', 'ต่างคนต่างยุ่ง นัดกินข้าวกันสักมื้อ'], ['เรื่อยๆ แต่อบอุ่น ทำอะไรเล็กๆ ให้กัน', 'คุยกันได้ทุกเรื่อง ไม่ต้องหวือหวา', 'คนโสดได้เพื่อนใหม่ ค่อยๆ ดูกันไป', 'ความสัมพันธ์นิ่งดี ให้เวลากันสม่ำเสมอ'], ['เสน่ห์มา คนโสดมีคนเข้าหา', 'เดือนหวาน นัดเที่ยวด้วยกันได้เลย', 'บอกความในใจได้ มีโอกาสได้คำตอบดี', 'คนมีคู่เข้าใจกันมากขึ้น วางแผนไกลๆ ได้']],
     [['แรงหมดไว นอนเร็วขึ้นสักชั่วโมง', 'ปวดหลังปวดไหล่ง่าย ลุกเดินทุกชั่วโมง', 'เครียดลงท้อง กินให้ตรงเวลา', 'พักบ้างนะ งานไม่หายไปไหน'], ['ร่างกายปกติดี ดื่มน้ำให้พอ', 'เดินวันละนิดก็พอแล้ว', 'สุขภาพทรงตัว นอนให้ตรงเวลา', 'ไม่มีอะไรน่าห่วง ยืดเส้นก่อนนอน'], ['แรงดี เริ่มออกกำลังกายได้เลย', 'สดชื่น หลับสนิท ใจเบา', 'ฟื้นตัวเร็ว เหมาะกับการปรับนิสัย', 'พลังเต็ม ชวนเพื่อนไปขยับตัวกัน']],
   ];
-  const CUT = [[.47, 1.12, 1.92, 2.6], [-.2, .52, 1.4, 2.2], [-.31, .41, 1.28, 2], [-1.02, -.4, .33, .95], [.2, 2.2, 4.5, 6.4]]; // where levels 1|2|3|4|5 meet, for work, money, love, health and the whole month: 10, 22, 36, 22, 10 of 100 months, measured on 2,500 people
+  const CUT = [[.47, 1.11, 1.88, 2.55], [-.17, .52, 1.38, 2.16], [-.25, .46, 1.28, 1.99], [-.96, -.35, .37, .97], [.4, 2.3, 4.46, 6.2]]; // where levels 1|2|3|4|5 meet, for work, money, love, health and the whole month: 10, 22, 36, 22, 10 of 100 months, measured on 1,400 people
   const known = {}; // the same for everybody, so each month is worked out once
   function retro(y, m) { // first and last day of the month that Mercury goes backward, or null
     const key = y * 12 + m;
@@ -926,7 +1106,7 @@ const Astro = (() => {
     return { y, m, level: l, whole, head: HEAD[l][n % 3], text: [top.level > 3 && `เด่นเรื่อง${top.name}`, low.level < 3 && `ระวังเรื่อง${low.name}`].filter(Boolean).join(' ') || 'ไม่หวือหวา แต่ไม่มีเรื่องหนักใจ', topics, list, card: T.month(b, { y, m, d: 15 }), back };
   }
   const year = (b, t, n = 12) => Array.from({ length: n }, (_, i) => { const k = t.y * 12 + t.m - 1 + i; return month(b, Math.floor(k / 12), k % 12 + 1); });
-  return { all, month, year, pillars, maya, lifePath, myMonth, nineStar, nineMonth, palace, solar, thaiPeriod, dasha, mansion, thaiChart, exact, TOPICS, EL, CUT };
+  return { all, month, year, pillars, maya, lifePath, myMonth, nineStar, nineMonth, palace, solar, thaiPeriod, dasha, mansion, thaiChart, exact, TOPICS, EL, CUT, BASE, CENTRE };
 })();
 if (typeof module !== 'undefined') module.exports = Astro;
 </script>
@@ -1028,7 +1208,7 @@ function draw(el,date){
     <h2>สี่ศาสตร์ว่ายังไง</h2>
     <ul class="four">${r.list.map(x=>`<li>${print(x.score>0?'#F29A9E':x.score<0?'#96939B':'#D9B9A8',x.score<0)}<div><em>${x.score>0?'ไป':x.score<0?'ระวัง':'กลาง'}</em><b>${x.name}</b><p>${x.fact}<br>${x.text}</p></div></li>`).join('')}</ul>
     <p class="note">คืนนี้${moonName(r.phase)} วันจีน ${r.pillar} อ่านเพื่อความสบายใจ</p>
-    <div class="pairbtn"><button class="quiet link" data-do="every">ดูครบสิบศาสตร์</button><button class="quiet link" data-do="year">ดวงรายเดือน</button></div>
+    <div class="pairbtn"><button class="quiet link" data-do="every">ดูครบสิบสามศาสตร์</button><button class="quiet link" data-do="year">ดวงรายเดือน</button></div>
     ${canInstall?'<button class="quiet link" data-do="install">ติดตั้งบนหน้าจอโฮม</button>':''}`:`
     <section class="say"><h1>ขอวันเกิดก่อนนะ</h1><p>แล้วจะเปิดดวง สี และไพ่ของคุณให้</p>${tags(date)}</section><button class="wide" data-do="me">ใส่วันเกิดของฉัน</button>`}
   </div>`;
@@ -1223,7 +1403,7 @@ function tags(d){
 
 const ROOMS={
   year:{title:'ดวงเดือน',sub:'สิบสองเดือนข้างหน้า',cat:'stand'},
-  every:{title:'ทุกศาสตร์',sub:'ดูคุณได้สิบแบบ',cat:'wave'},
+  every:{title:'ทุกศาสตร์',sub:'ดูคุณได้สิบสามแบบ',cat:'wave'},
   month:{title:'ทั้งเดือน',sub:'วันไหนดี วันไหนหยุด',cat:'peek'},
   pair:{title:'ดวงคู่',sub:'ใส่ชื่อใครก็ได้',cat:'wave'},
   ask:{title:'ถามแมว',sub:'นึกคำถาม แล้วเลือกไพ่',cat:'belly'},
@@ -1277,6 +1457,9 @@ function yearView(){
 const KIND={
  taksa:'<path d="M17 3l3.500 6.500L28 8l-1.500 7 6 3.500-6.500 3 1 7.500-7-2-3.500 5-3.500-5-7 2 1-7.500-6.500-3L7 15 5.500 8 13 9.500Z" fill="#F4C531"/><circle cx="17" cy="18" r="4.500" fill="#fff"/>',
  lagna:'<circle cx="17" cy="17" r="13" fill="#fff"/><path d="M17 4v26M4 17h26M8 8l18 18M26 8 8 26" stroke-width="1.500"/><circle cx="17" cy="17" r="5" fill="#F2843A"/>',
+ seven:'<path d="M7 12 10 4l5 6h4l5-6 3 8v11q0 7-10 7T7 23Z" fill="#F08BB0"/><path d="M13 15h8l-4.500 10" fill="none" stroke="#fff" stroke-width="3.200"/>',
+ ziwei:'<rect x="4" y="4" width="26" height="26" rx="6" fill="#835FBD"/><path d="m17 8 2.600 5.700 6.200.6-4.700 4.100 1.400 6.100-5.500-3.200-5.500 3.200 1.400-6.100-4.700-4.100 6.200-.6Z" fill="#F4C531" stroke-width="1.500"/>',
+ human:'<path d="M9 31q-3-9 4-14-5-4-3-13l5 3h4l5-3q2 9-3 13 7 5 4 14Z" fill="#5DB0E3"/><path d="M17 12v14M17 20l-4 4M17 20l4 4" fill="none" stroke="#fff" stroke-width="2.200"/><circle cx="17" cy="20" r="3" fill="#F4C531" stroke-width="1.500"/>',
  west:'<path d="M17 4a13 13 0 1 0 13 15A11 11 0 0 1 17 4Z" fill="#5DB0E3"/><path d="m25 4 1.500 3.500L30 9l-3.500 1.500L25 14l-1.500-3.500L20 9l3.500-1.500Z" fill="#F4C531"/>',
  veda:'<path d="M17 29C9 29 4 24 3 17q6 0 9 4-1-7 5-14 6 7 5 14 3-4 9-4-1 7-9 11-2 1-5 1Z" fill="#F08BB0"/>',
  bazi:'<rect x="5" y="5" width="10" height="24" rx="3.500" fill="#DB4049"/><rect x="19" y="5" width="10" height="24" rx="3.500" fill="#F8DA78"/><path d="M10 11v3M10 19v5M24 11v5M24 21v3" fill="none" stroke-width="2.600"/>',
@@ -1297,12 +1480,26 @@ function wheel(c){ // the round Thai chart: Aries on top, the signs go to the le
 }
 const four=x=>`<div class="pillars">${x.pillars.map((q,i)=>`<div><small>${['ปี','เดือน','วัน','เวลา'][i]}</small>${[...q.text].map((h,k)=>`<b lang="zh" style="background:${ELC[q.el[k]][0]};color:${ELC[q.el[k]][1]}">${h}<i>${Astro.EL[q.el[k]]}</i></b>`).join('')}</div>`).join('')}</div>
   <p class="sub legend">${Astro.EL.map((e,i)=>`<span>${e} ${x.count[i]}</span>`).join(' ')}</p>`;
+const tint=n=>`background:${INK[n-1][0]};color:${INK[n-1][1]}`; // a number is a planet, a planet is a day, a day has a color
+const numbers=r=>`<div class="seven">${['วัน','เดือน','ปี'].map((t,k)=>`<div><small>${t}</small>${r[k].map((n,i)=>`<span><b style="${tint(n)}">${n}</b>${Astro.BASE[k][i]}</span>`).join('')}</div>`).join('')}</div>
+  <div class="bases" role="img" aria-label="ฐานที่ 4 ถึง 9">${r.slice(3).map((row,i)=>`<i>${i+4}</i>${row.map(n=>`<span>${n}</span>`).join('')}`).join('')}</div><p class="sub legend">ฐานที่ 4 ถึง 9 คิดต่อจากสามฐานแรก</p>`;
+const twelve=x=>`<div class="houses">${x.houses.map((h,i)=>{const [c,r]=[[3,4],[2,4],[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[4,1],[4,2],[4,3],[4,4]][i];return `<div style="grid-area:${r}/${c}"${h.life?' class="life"':h.now?' class="now"':''}><small>${h.part}</small>${h.stars.map(([t,main,k])=>`<span class="${k>0?'up':k<0?'down':main?'':'small'}">${t}</span>`).join('')}</div>`}).join('')}<div class="mid">${print('#F29A9E')}${x.centre.map(t=>`<span>${t}</span>`).join('')}</div></div>
+  <p class="sub legend"><span><i style="background:#F8B4B4"></i>ชีวิต</span> <span><i style="background:#F8DA78"></i>ปีนี้</span> <span><i style="background:#3FA268"></i>ให้โชค</span> <span><i style="background:#DB4049"></i>ติดปม</span></p>`;
+// the body of Human Design, sitting inside a cat: where each of the 64 gates is, and the nine centres
+const GATE={};'64 138 44 61 150 44 63 162 44 47 138 74 24 150 74 4 162 74 17 140 92 43 150 104 11 160 92 62 138 140 23 150 140 56 162 140 16 126 152 20 126 172 35 174 148 12 174 162 45 174 176 31 138 190 8 150 190 33 162 190 1 150 212 7 138 222 13 162 222 10 122 240 25 178 240 15 138 258 2 150 268 46 162 258 21 207 250 51 195 258 26 193 270 40 219 272 48 24 296 57 38 303 44 52 311 50 68 318 32 52 326 28 38 333 18 24 340 36 276 296 22 262 303 37 248 311 6 232 318 49 248 326 55 262 333 30 276 340 5 138 294 14 150 294 29 162 294 34 126 302 27 126 322 59 174 322 42 138 342 3 150 342 9 162 342 53 138 372 60 150 372 52 162 372 54 126 380 38 126 392 58 126 406 19 174 380 39 174 392 41 174 406'.split(' ').map(Number).forEach((v,i,a)=>{if(i%3===0)GATE[v]=[a[i+1],a[i+2]]});
+const MID={H:['M150 12 174 48H126Z','#F4C531'],A:['M150 110 126 68h48Z','#3FA268'],T:['M124 138h52v54h-52Z','#F2843A'],G:['m150 206 34 34-34 34-34-34Z','#F8DA78'],E:['M208 242 228 278H186Z','#DB4049'],N:['M18 286 76 318 18 350Z','#835FBD'],P:['M282 286 224 318 282 350Z','#5DB0E3'],S:['M124 292h52v52h-52Z','#F08BB0'],R:['M124 370h52v52h-52Z','#C98A5A']};
+function bodyPic(x){
+  const has=g=>(x.born.includes(g)?1:0)+(x.before.includes(g)?2:0),half=(g,o)=>{const [a,b]=GATE[g],[c,d]=GATE[o],k=has(g),p=`<path d="M${a} ${b}L${(a+c)/2} ${(b+d)/2}"`;return k?`${p} stroke="${k===2?'#DB4049':'#4B2230'}"/>${k===3?`${p} stroke="#DB4049" stroke-dasharray="4 4"/>`:''}`:''};
+  const lines=Deep.CHANNELS.map(({gates:[g,o]})=>`<path d="M${GATE[g].join(' ')}L${GATE[o].join(' ')}" stroke="#FFFBF5" stroke-width="7"/>`).join('')+Deep.CHANNELS.map(({gates:[g,o]})=>half(g,o)+half(o,g)).join('');
+  return `<svg class="wheel" viewBox="0 -34 300 470" role="img" aria-label="แผนผังร่างกาย ${x.on.length} จาก 9 จุดมีสี"><path d="M70 52Q62-20 78-30q20 4 42 26 30-7 60 0 22-22 42-26 16 10 8 82-2 50-36 72 58 20 80 92 18 60 18 110-2 104-100 106H106Q8 432 6 326q0-50 18-110 22-72 80-92-32-22-34-72Z" fill="#F0DDD0"/><g fill="none" stroke-width="5" stroke-linecap="round">${lines}</g>${Object.entries(MID).map(([k,[d,c]])=>`<path d="${d}" fill="${x.on.includes(k)?c:'#FFFBF5'}" stroke="#4B2230" stroke-width="2.500" stroke-linejoin="round"/>`).join('')}</svg>
+  <p class="sub legend">${Object.entries(Astro.CENTRE).map(([k,t])=>`<span><i style="background:${x.on.includes(k)?MID[k][1]:'#FFFBF5'}"></i>${t}</span>`).join(' ')}</p><p class="sub legend"><span><i style="background:#4B2230"></i>ตอนเกิด</span> <span><i style="background:#DB4049"></i>ราว 88 วันก่อนเกิด</span></p>`;
+}
 let openKind=['taksa'];
 function everyView(){
   if(!saved)return room(noBirth);
   const list=Astro.all(saved,today);
-  room(`${addTime('เปิดลัคนา ฤกษ์อินเดีย และเสาเวลา')}<div class="kinds">${list.map(x=>`<details class="kind" data-kind="${x.id}"${openKind.includes(x.id)?' open':''}><summary>${art(KIND[x.id])}<span><small>${x.name}</small><b>${x.got}</b></span></summary>
-    ${x.text?`<p>${x.text}</p>`:''}${x.chart?wheel(x.chart):''}${x.pillars?four(x):''}${x.card!==undefined?`<button class="tcard" data-birth="1" aria-label="ดูไพ่${x.got}">${Tarot.art(x.card,CAT)}</button>`:''}
+  room(`${addTime('เปิดลัคนา จื่อเวย และอีกสี่อย่าง')}<div class="kinds">${list.map(x=>`<details class="kind" data-kind="${x.id}"${openKind.includes(x.id)?' open':''}><summary>${art(KIND[x.id])}<span><small>${x.name}</small><b>${x.houses?x.got.split(' ').map(t=>`<span class="whole">${t}</span>`).join(' '):x.got}</b></span></summary>
+    ${x.text?`<p>${x.text}</p>`:''}${x.chart?wheel(x.chart):''}${x.pillars?four(x):''}${x.numbers?numbers(x.numbers):''}${x.houses?twelve(x):''}${x.body?bodyPic(x.body):''}${x.card!==undefined?`<button class="tcard" data-birth="1" aria-label="ดูไพ่${x.got}">${Tarot.art(x.card,CAT)}</button>`:''}
     ${x.rows.length?`<dl>${x.rows.map(([a,b,c])=>`<div><dt>${a}</dt><dd><b>${b}</b>${c?`<span>${c}</span>`:''}</dd></div>`).join('')}</dl>`:''}
     ${x.lock?`<p class="sub">${x.lock}</p>${saved.t?'':'<button class="wide" data-go="me">ใส่เวลาเกิด</button>'}`:''}${x.note?`<p class="sub">${x.note}</p>`:''}</details>`).join('')}</div>
   <button class="wide" data-go="toYear">ดูดวงรายเดือน</button>
