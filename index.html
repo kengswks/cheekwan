@@ -226,7 +226,7 @@ select{width:100%;height:54px;margin-top:4px;border:2px solid #E4D3C8;border-rad
 /* birth time, the month fortune, the ten kinds */
 .row.two{grid-template-columns:1fr 1.25fr;margin-top:10px;align-items:end}.row.two .field{margin-top:4px;font-weight:400;min-width:0;text-align:left}.row.two .sub{margin:0;min-height:54px;display:grid;align-content:center;font-size:14px;padding-left:6px}
 input[type=time]::-webkit-date-and-time-value{text-align:left}
-#tiles{grid-template-columns:repeat(6,minmax(0,1fr))}#tiles button{grid-column:span 2}#tiles button:nth-child(-n+2){grid-column:span 3}
+#tiles{grid-template-columns:repeat(6,minmax(0,1fr))}#tiles button{grid-column:span 2}
 .twelve{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 -6px}
 .twelve button{position:relative;height:88px;border-radius:18px;background:var(--soft);overflow:hidden;font-weight:600;font-size:14px;transition:transform .12s var(--ease)}
 .twelve button:active{transform:scale(.95)}
@@ -254,6 +254,12 @@ input[type=time]::-webkit-date-and-time-value{text-align:left}
 .houses>.mid{grid-area:2/2/4/4;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center}.houses .mid svg{width:52px;height:50px;margin-bottom:6px}.houses .mid span{font-size:14px}
 .pillars{display:flex;gap:8px;margin-top:12px}.pillars div{flex:1;text-align:center}.pillars b{display:block;border-radius:16px;font:700 30px/1.2 "PingFang TC","Noto Sans TC",sans-serif;padding:8px 0 6px;margin-top:6px}.pillars i{display:block;font:600 14px/1.3 var(--body)}
 .tcard{display:block;width:132px;margin:12px auto 4px;transform:rotate(-2deg)}.tcard svg{display:block;width:100%;height:auto}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:24px;padding:4px}.years button{height:46px;border-radius:20px;font:800 20px/46px var(--round)}.years [aria-pressed=true]{background:var(--plum);color:#fff}.years+.duo{margin-top:14px}
+.clash{margin-top:12px}.clash.hit{background:#F8DA78}.topics .when{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;font-weight:600;margin-top:6px}.when i{font-style:normal;font-weight:400;color:#7B5A62;margin-right:6px}
+.sub+.twelve{margin-top:12px}
+.bestof{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.bestof div{background:var(--soft);border-radius:22px;padding:12px 16px;font-size:16px;line-height:1.6}.bestof b{display:block;font-weight:600;font-size:15px;color:#7B5A62}
+.yr{display:grid;grid-template-columns:58px 1fr 22px;gap:14px;align-items:center;width:100%;text-align:left;background:var(--wall);color:var(--ink);border-radius:26px;padding:10px 16px 10px 12px;margin-top:22px;font-size:15px;line-height:1.4;font-weight:500}.yr>svg:first-child{width:58px;height:auto;transform:rotate(-3deg)}.yr>svg:last-child{width:22px;height:22px}.yr b{display:block;font:800 23px/1.4 var(--round)}
+.wide.soft{background:var(--soft);color:var(--plum)}
 @media (max-width:359px){.twelve{gap:5px}.houses{gap:3px;margin:12px -9px 0}.houses>div{padding:5px 0 6px}.houses span{font-size:12px}.kind{padding:0 12px}.kind dl div{grid-template-columns:84px 1fr}.chips button{width:44px;height:44px;line-height:44px}}
 
 @media (max-height:835px),(max-height:880px) and (max-width:405px) and (display-mode:standalone){.grab{height:346px;padding-top:0}.brand{line-height:44px}.meta{height:28px}.meta .link{min-height:36px}.num,.one .num{height:124px;font-size:min(43cqw,164px)}.wd{font-size:40px}.pan{padding-top:22px;min-height:calc(100svh - 346px)}.say{min-height:72px}.say h1{font-size:28px;line-height:1.35}.say p{font-size:14.5px}.wear{margin-top:6px}.wear svg{width:46px;height:44px;margin-bottom:2px}.wear b{font-size:15px}.trail{top:70px;right:16px;width:96px;height:141px}.mini,.page:not(.one) .mini{top:78px;right:24px;width:64px}.trail.by{top:72px;right:100px;width:88px;height:129px}
@@ -640,6 +646,7 @@ const Deep = (() => {
     const q = lunar(dt), m = q.leap && q.d > 15 ? q.m + 1 : q.m, year = mod(q.y - 4, 12), house = mod(year - (z.month - 1) + z.hour + m - 1, 12);
     return { year, house, four: FOUR[(firstStem(mod(q.y - 4, 10)) + m - 1) % 10] };
   }
+  const ziweiYear = y => ({ house: mod(y - 4, 12), four: FOUR[mod(y - 4, 10)] }); // the year lands on the house of its own animal, its stem moves four stars
 
   // ---- Human Design: 64 gates of 5.625 degrees, six lines in each ----
   const WHEEL = [41, 19, 13, 49, 30, 55, 37, 63, 22, 36, 25, 17, 21, 51, 42, 3, 27, 24, 2, 23, 8, 20, 16, 35, 45, 12, 15, 52, 39, 53, 62, 56, 31, 33, 7, 4, 29, 59, 40, 64, 47, 6, 46, 18, 48, 57, 32, 50, 28, 44, 1, 43, 14, 34, 9, 5, 26, 11, 10, 58, 38, 54, 61, 60]; // from 2 degrees of Aquarius
@@ -661,7 +668,7 @@ const Deep = (() => {
     const authority = !centres.size ? 'moon' : [...'PSNE'].find(c => centres.has(c)) || (centres.has('G') ? 'G' : 'mind');
     return { type, authority, profile: [born[0].line, before[0].line], channels, centres, born, before };
   }
-  return { thai, seven, lunar, ziwei, ziweiMonth, human, design, gate, CHANNELS, STARS };
+  return { thai, seven, lunar, ziwei, ziweiMonth, ziweiYear, human, design, gate, CHANNELS, STARS };
 })();
 if (typeof module !== 'undefined') module.exports = Deep;
 // The 22 big tarot cards: which card a person gets, what it says, and its picture with the cat.
@@ -1106,7 +1113,53 @@ const Astro = (() => {
     return { y, m, level: l, whole, head: HEAD[l][n % 3], text: [top.level > 3 && `เด่นเรื่อง${top.name}`, low.level < 3 && `ระวังเรื่อง${low.name}`].filter(Boolean).join(' ') || 'ไม่หวือหวา แต่ไม่มีเรื่องหนักใจ', topics, list, card: T.month(b, { y, m, d: 15 }), back };
   }
   const year = (b, t, n = 12) => Array.from({ length: n }, (_, i) => { const k = t.y * 12 + t.m - 1 + i; return month(b, Math.floor(k / 12), k % 12 + 1); });
-  return { all, month, year, pillars, maya, lifePath, myMonth, nineStar, nineMonth, palace, solar, thaiPeriod, dasha, mansion, thaiChart, exact, TOPICS, EL, CUT, BASE, CENTRE };
+  // ---- the whole year. Only the kinds that have a real reading of the year; slow planets and life periods are taken month by month ----
+  const JUP = ['พฤหัสมาหาตัวคุณเอง ได้เริ่มบทใหม่ มีคนเอ็นดู', 'พฤหัสเข้าเรือนเงิน รายได้มีทางเพิ่ม', 'พฤหัสหนุนการพูดและการเรียน ลงแรงแล้วค่อยเห็นผล', 'พฤหัสอยู่เรือนบ้าน เหมาะกับจัดบ้านและดูแลครอบครัว', 'พฤหัสเข้าเรือนความสุข รักสดใส มีไอเดีย', 'พฤหัสช่วยเคลียร์หนี้และงานค้าง แต่อย่ารับเยอะเกิน', 'พฤหัสเข้าเรือนคู่ ได้คู่คิดและหุ้นส่วนที่ดี', 'พฤหัสอยู่เงียบๆ เรื่องเงินก้อนใหญ่ต้องดูให้ละเอียด', 'พฤหัสเข้าเรือนโชค มีผู้ใหญ่และทางไกลหนุน', 'พฤหัสเข้าเรือนงาน หน้าที่ใหญ่ขึ้น ต้องพิสูจน์ตัว', 'พฤหัสเข้าเรือนลาภ เพื่อนและเครือข่ายพาโชคมา', 'พฤหัสอยู่หลังบ้าน ทำบุญ พักใจ และคุมรายจ่าย'];
+  const SAT = ['เสาร์ให้ดูแลร่างกายตัวเอง', 'เสาร์ให้เก็บออมจริงจัง', 'เสาร์ช่วยให้ขยันแล้วได้ผล', 'เสาร์ให้ใจเย็นกับคนในบ้าน', 'เสาร์ให้รักแบบโตขึ้น', 'เสาร์ช่วยให้ชนะเรื่องยาก', 'เสาร์ทดสอบความสัมพันธ์', 'เสาร์ให้ระวังเรื่องสุขภาพ', 'เสาร์ให้เรียนรู้จากครู', 'เสาร์ให้งานหนักแต่ได้ตำแหน่ง', 'เสาร์ให้ผลของงานเก่า', 'เสาร์ให้ปล่อยของที่ไม่ใช้'];
+  const PRESS = { jupiter: [[.3, .7, .4, .3], [0, -.4, 0, -.2]], saturn: [[.5, .3, .1, .1], [-.2, -.2, -.4, -.5]] }; // helping or pressing the sign of birth
+  const SAY = { jupiter: ['พฤหัสหนุน โชคและโอกาสเข้าง่าย', 'พฤหัสกด อย่าใหญ่เกินตัว'], saturn: ['เสาร์หนุน งานที่ทำนานจะเห็นผล', 'เสาร์กด ปีที่ต้องอดทนและพักให้พอ'] };
+  const CLASHED = { 6: [[-.4, -.3, -.5, -.5], 'ชงตรง มีเรื่องให้ปรับแผน เผื่อเงินและเวลาไว้'], 0: [[0, -.1, 0, -.5], 'ชงร่วม ปีเดียวกับปีเกิด ดูแลสุขภาพก่อน'], 3: [[-.3, -.2, -.3, 0], 'ชงร่วม ระวังเอกสารและคำพูด'], 9: [[-.3, -.2, -.3, 0], 'ชงร่วม ระวังเอกสารและคำพูด'] };
+  const MET = { 'ฮะ': 'ฮะกับปีนี้ มีคนช่วย คุยอะไรก็ง่าย', 'สามฮะ': 'สามฮะกับปีนี้ ทีมและเพื่อนพาไปไกล', 'ไห่': 'ขัดกับปีนี้นิดหน่อย พูดให้ชัดไว้ก่อน', 'กลาง': 'ไม่ชงไม่ฮะ ปีนี้เดินตามทางของตัวเอง' };
+  const NINTH = [null, 'ปีเก็บแรง วางแผนเงียบๆ เรื่องใหญ่รอได้', 'ปีเตรียมดิน ขยันแบบไม่ต้องรีบ', 'ปีเริ่มใหม่ มีข่าวให้ขยับ', 'ปีที่คนเข้าหา เดินทางและเจรจาดี', 'อยู่กลางกระดาน อย่าเพิ่งเปลี่ยนหลายเรื่องพร้อมกัน', 'ปีงานใหญ่ ผู้ใหญ่หนุน', 'ปีเก็บเกี่ยว มีเรื่องยินดี', 'ปีจุดเปลี่ยน คิดให้ดีก่อนเลี้ยว', 'ปีที่คนมองเห็น ชื่อเสียงมา แต่ต้องพักให้พอ'];
+  const YHEAD = [null, ['ปีพักรากให้ลึก', 'ปีตั้งหลัก', 'ปีดูแลตัวเอง'], ['ปีค่อยๆ เดิน', 'ปีช้าแต่ชัวร์', 'ปีเก็บแต้ม'], ['ปีสมดุล', 'ปีเดินสบาย', 'ปีทรงตัวสวย'], ['ปีขาขึ้น', 'ปีลมส่ง', 'ปีเปิดประตู'], ['ปีทองของคุณ', 'ปีเก็บเกี่ยว', 'ปีฟ้าเปิด']];
+  const YTEXT = [
+    [['งานมีเรื่องให้แก้บ่อย เลือกทำเรื่องสำคัญไม่กี่เรื่องแล้วทำให้จบ', 'ยังไม่ใช่ปีเสี่ยงย้ายงานแบบไม่มีแผน เรียนเพิ่มแล้วค่อยขยับ', 'คนรอบงานเห็นไม่ตรงกันบ่อย คุยเป็นลายลักษณ์อักษรไว้'], ['งานเดินเรื่อยๆ ใช้ปีนี้สร้างผลงานเก็บไว้', 'ตำแหน่งมั่นคง ค่อยๆ รับเรื่องที่ยากขึ้นทีละนิด', 'ไม่หวือหวาแต่ไม่สะดุด เหมาะกับการฝึกฝีมือ'], ['ปีที่ผลงานพูดแทนคุณ ขอตำแหน่งหรือเริ่มของตัวเองได้', 'งานใหม่เข้ามาให้เลือก เลือกอันที่ทำให้โต', 'ผู้ใหญ่เห็นฝีมือ เรื่องใหญ่ที่รอไว้เริ่มได้ปีนี้']],
+    [['รายจ่ายแฝงเยอะ มีเงินสำรองไว้หลายเดือนจะสบายใจ', 'อย่าเพิ่งลงเงินก้อนใหญ่ตามคนอื่น ถามคนที่รู้จริงก่อน', 'ระวังค้ำประกันและให้ยืม ใจดีได้แต่มีขอบเขต'], ['เงินเข้าออกพอดีกัน ตั้งเป้าออมเล็กๆ ทุกเดือน', 'รายได้คงที่ ปีที่ดีสำหรับปิดหนี้ทีละก้อน', 'ไม่ขาดมือ ซื้อของใหญ่ได้ถ้าวางแผนก่อน'], ['ช่องทางรายได้เพิ่มขึ้น แบ่งเก็บตั้งแต่ต้นปี', 'ลงแรงแล้วเห็นเงิน เหมาะกับเก็บก้อนแรกของเป้าใหญ่', 'โชคเรื่องเงินมาจากคนรู้จัก เปิดหูเปิดตาไว้']],
+    [['ต้องคุยกันมากกว่าเดิม เรื่องเล็กอย่าเก็บไว้จนใหญ่', 'คนโสดยังไม่ต้องรีบ คนมีคู่ให้เวลากันเพิ่มอีกนิด', 'ใจไม่ตรงกันเป็นพักๆ ฟังให้จบก่อนตอบ'], ['รักเรียบๆ แต่อบอุ่น หาเรื่องสนุกทำด้วยกันเดือนละครั้ง', 'คนโสดได้เพื่อนใหม่ก่อน แล้วค่อยเป็นมากกว่านั้น', 'ความสัมพันธ์นิ่งดี เป็นปีที่รู้จักกันลึกขึ้น'], ['เสน่ห์แรงทั้งปี คนโสดมีโอกาสเจอคนที่ใช่', 'คนมีคู่คุยเรื่องอนาคตได้ เข้าใจกันง่าย', 'ความรักเติมแรงให้เรื่องอื่นไปด้วย']],
+    [['ร่างกายขอพักบ่อย จัดเวลานอนให้เป็นเรื่องแรก', 'ตรวจสุขภาพตั้งแต่ต้นปีจะสบายใจทั้งปี', 'เครียดสะสมง่าย หาวันว่างจริงๆ ให้ตัวเองทุกสัปดาห์'], ['สุขภาพทรงตัว รักษานิสัยดีๆ ที่มีไว้', 'ไม่มีอะไรน่าห่วง ขยับตัวสม่ำเสมอก็พอ', 'แรงพอดีกับงาน อย่าลืมตรวจสุขภาพประจำปี'], ['แรงดีทั้งปี เริ่มกีฬาที่อยากเล่นมานานได้เลย', 'ฟื้นตัวเร็ว เหมาะกับการเปลี่ยนนิสัยใหญ่ๆ', 'ใจเบาตัวเบา ชวนคนที่รักมาแข็งแรงด้วยกัน']],
+  ];
+  const YCUT = [[1, 1.74, 2.62, 3.34], [.21, 1.03, 1.95, 2.75], [.19, .83, 1.63, 2.34], [-1.12, -.46, .31, 1], [1.67, 3.68, 6, 8.02]]; // as CUT, measured on 2,400 people over twelve years
+  function whole(b, y) {
+    const mids = Array.from({ length: 12 }, (_, i) => ({ y, m: i + 1, d: 15 })), list = [], put = (name, fact, text, v) => list.push({ name, fact, text, v, score: v.reduce((a, x) => a + x, 0) });
+    const mean = (f, k = 1) => { const a = [0, 0, 0, 0]; mids.forEach(d => add(a, f(d), k / 12)); return a; };
+    const runs = f => { const c = new Map(); mids.forEach(d => { const k = f(d); c.set(k, (c.get(k) || 0) + 1); }); const main = [...c].sort((p, q) => q[1] - p[1])[0][0]; return { main, all: [...c].filter(x => x[1] > 1).map(x => x[0]) }; }; // what the year passes through, and where it stays longest
+    const then = (r, f, tail = '') => r.all.slice(0, 3).map((x, i) => i ? ' ต่อด้วย' + f(x) : f(x) + tail).join('');
+    const house = l => D.taksa(D.planetOf(b), l), big = runs(d => thaiPeriod(b, d)[0].lord), sub = runs(d => thaiPeriod(b, d)[1].lord);
+    put('ทักษาไทย', `${then(big, l => PLANET[l], 'เสวย')} ${then(sub, l => PLANET[l], 'แทรก')}`, HOUSE[house(sub.main)][1], mean(d => { const p = thaiPeriod(b, d), a = [0, 0, 0, 0]; add(a, HOUSE[house(p[0].lord)][0], .4); add(a, HOUSE[house(p[1].lord)][0], .6); return a; }));
+    const ok = exact(b), base = ok ? thaiChart(b).rise : thaiChart(b).at[0], room = (n, d) => { const t = S.at(d); return mod(S.sign(S.star(S.lon(n, t), t)) - base, 12); }, ju = runs(d => room('jupiter', d)), sa = runs(d => room('saturn', d));
+    put(ok ? 'ลัคนาไทย' : 'ราศีไทย', `พฤหัสเรือน${then(ju, r => ROOM[r])} เสาร์เรือน${then(sa, r => ROOM[r])}`, `${JUP[ju.main]} ${SAT[sa.main]}`, mean(d => { const a = [0, 0, 0, 0]; add(a, WALK.jupiter[room('jupiter', d)]); add(a, WALK.saturn[room('saturn', d)]); return a; }));
+    const sun = S.sign(S.lon('sun', at(b))), side = (n, d) => { const k = mod(S.sign(S.lon(n, S.at(d))) - sun, 12); return [0, 2, 4, 8, 10].includes(k) && !(n === 'saturn' && k === 0) ? 0 : k % 3 ? -1 : 1; }, w = [0, 0, 0, 0], said = [];
+    for (const n of ['jupiter', 'saturn']) { const r = runs(d => side(n, d)); add(w, mean(d => side(n, d) < 0 ? [0, 0, 0, 0] : PRESS[n][side(n, d)])); if (r.main >= 0) said.push([(n === 'jupiter' ? 'พฤหัส' : 'เสาร์') + (r.main ? 'กด' : 'หนุน'), SAY[n][r.main]]); }
+    put('ราศีสากล', said.map(s => s[0]).join(' ') || 'ดาวใหญ่ไม่กวน', said.map(s => s[1]).join(' ') || 'พฤหัสกับเสาร์อยู่ห่าง ปีนี้คุณเลือกจังหวะเอง', w);
+    if (ok) { const one = runs(d => dasha(b, d, 2)[0].lord), two = runs(d => dasha(b, d, 2)[1].lord); put('ฤกษ์อินเดีย', `ทศา${then(one, l => NAME[l])} ช่วง${then(two, l => NAME[l])}`, LORD[two.main][1], mean(d => { const q = dasha(b, d, 2), a = [0, 0, 0, 0]; add(a, LORD[q[0].lord][0], .6); add(a, LORD[q[1].lord][0], .6); return a; })); }
+    const four = pillars(b), stem = mod(y - 4, 10), br = mod(y - 4, 12), me = four[2].stem, g = mod((stem >> 1) - (me >> 1), 5), c = [0, 0, 0, 0];
+    add(c, GOD[g][0], .9); add(c, MEET[D.branchRelation(four[2].branch, br)][0], .4);
+    put('ปาจื่อจีน', `ปี${GOD[g][1][stem % 2 === me % 2 ? 0 : 1]}`, GOD[g][2], c);
+    if (b.t) {
+      const z = P.ziwei(b), k = P.ziweiYear(y), part = partOf(z.life, k.house), a = TWELVE[part][1].map(x => x * .8);
+      k.four.forEach((star, i) => { const to = TO[partOf(k.house, z.at[star])]; if (to !== undefined) a[to] += [.7, .4, .3, -.7][i]; });
+      put('จื่อเวย', `ปีนี้อยู่เรือน${PART[part]}`, TWELVE[part][0], a);
+    }
+    const born = four[0].branch, hit = CLASHED[mod(br - born, 12)], met = D.branchRelation(born, br);
+    put('นักษัตร', `คนปี${D.ANIMALS[born]}เจอปี${D.ANIMALS[br]}`, hit ? hit[1] : MET[met], hit ? hit[0] : MEET[met][0].map(x => x * .8));
+    const n = myYear(b, y); put('เลขศาสตร์', `เลขปี ${n}`, YEAR[n], NUM[n][0]);
+    const q = palace(nineStar(solar(b, at(b)).year), nineStar(y)); put('ดาวเก้าดวง', `ตำหนัก${PALACE[q][0]}`, NINTH[q], PALACE[q][2].map(x => x * .9));
+    const months = mids.map(d => month(b, y, d.m)), raw = TOPICS.map((_, i) => list.reduce((s, x) => s + x.v[i], 0) / (list.length / 8) + months.reduce((s, m) => s + m.topics[i].raw, 0) / 24), sum = raw.reduce((a, x) => a + x, 0), pick = (f, n, up) => [...months].sort((p, q) => (f(q) - f(p)) * (up ? 1 : -1)).slice(0, n).map(m => m.m).sort((p, q) => p - q);
+    const topics = raw.map((x, i) => { const l = level(x, YCUT[i]); return { name: TOPICS[i], level: l, raw: x, text: YTEXT[i][l < 3 ? 0 : l > 3 ? 2 : 1][(y + b.d + i) % 3], best: pick(m => m.topics[i].raw, 2, true), slow: pick(m => m.topics[i].raw, 1, false) }; });
+    const l = level(sum, YCUT[4]), by = [...topics].sort((p, q) => q.level - p.level || q.raw - p.raw);
+    return { y, level: l, whole: sum, head: YHEAD[l][(y + b.d) % 3], text: [by[0].level > 3 && `เด่นเรื่อง${by[0].name}`, by[3].level < 3 && `ดูแลเรื่อง${by[3].name}เพิ่ม`].filter(Boolean).join(' ') || 'ไม่หวือหวา แต่เดินได้เรื่อยๆ ทั้งปี', topics, list, months, best: pick(m => m.whole, 3, true), slow: pick(m => m.whole, 3, false), clash: hit ? { direct: mod(br - born, 12) === 6, text: hit[1] } : null, animal: D.ANIMALS[born], of: D.ANIMALS[br], late: b.m < 5 && solar(b, at(b)).year === b.y && D.jdn(b) < D.jdn({ y: b.y, m: 4, d: 13 }) ? D.ANIMALS[mod(born - 1, 12)] : '', card: T.year(b, { y }) };
+  }
+  return { all, month, year, whole, YCUT, pillars, maya, lifePath, myMonth, nineStar, nineMonth, palace, solar, thaiPeriod, dasha, mansion, thaiChart, exact, TOPICS, EL, CUT, BASE, CENTRE };
 })();
 if (typeof module !== 'undefined') module.exports = Astro;
 </script>
@@ -1203,6 +1256,7 @@ function draw(el,date){
     <section class="say" aria-live="polite"><h1>${r.head}</h1><p>${suits(r).split(' ').map(t=>`<span>${t}</span>`).join('')}</p>${tags(date)}</section>
     <div class="wear" role="group" aria-label="สีของวันนี้">${five(r.colors,jelly)}</div>
     ${tarot(date)}
+    <button class="yr" data-do="newyear">${Tarot.art(Tarot.year(saved,{y:thisYear()}),CAT)}<span><b>ดวงปี ${thisYear()+543}</b>งาน เงิน รัก สุขภาพทั้งปี</span>${line('<path d="M9.500 5.500 16 12l-6.500 6.500"/>')}</button>
     <h2>วันนี้ทำอะไรดี</h2>
     <div class="occ">${[['ดี','good','#F29A9E'],['พอได้','ok','#D9B9A8'],['เลี่ยง','bad','#96939B']].filter(g=>r.occ[g[1]].length).map(([t,k,f])=>`<div><b>${print(f,k==='bad')}${t}</b><span>${names(r.occ[k])}</span></div>`).join('')}</div>
     <h2>สี่ศาสตร์ว่ายังไง</h2>
@@ -1229,7 +1283,7 @@ $('top').addEventListener('click',e=>{
   const b=e.target.closest('[data-do]'); if(!b||busy)return;
   if(b.dataset.do==='me')askBirth();
   if(b.dataset.do==='month'){const d=shift(today,off);seen={y:d.y,m:d.m};show('month')}
-  if(b.dataset.do==='every'||b.dataset.do==='year')show(b.dataset.do);
+  if(['every','year','newyear'].includes(b.dataset.do)){at=0;from=null;yearAt=null;show(b.dataset.do)}
   if(b.dataset.do==='big')bigCard(b.dataset.k);
   if(b.dataset.do==='cards'){ // the small card by the date: go down to the cards and turn today's
     $('top').querySelector('h2.first').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -1402,6 +1456,7 @@ function tags(d){
 }
 
 const ROOMS={
+  newyear:{title:'ดวงปี',sub:'ทั้งปีในหน้าเดียว',cat:'wave'},
   year:{title:'ดวงเดือน',sub:'สิบสองเดือนข้างหน้า',cat:'stand'},
   every:{title:'ทุกศาสตร์',sub:'ดูคุณได้สิบสามแบบ',cat:'wave'},
   month:{title:'ทั้งเดือน',sub:'วันไหนดี วันไหนหยุด',cat:'peek'},
@@ -1410,7 +1465,7 @@ const ROOMS={
   album:{title:'สมุดไพ่',sub:'สะสมให้ครบ 22 ใบ',cat:'stand'},
   dates:{title:'นับถอยหลัง',sub:'วันสำคัญ ไม่ลืมอีกแล้ว',cat:'lie'},
 };
-const DRAW={year:yearView,every:everyView,month:monthView,pair:pairView,ask:askView,album:albumView,dates:datesView};
+const DRAW={newyear:wholeView,year:yearView,every:everyView,month:monthView,pair:pairView,ask:askView,album:albumView,dates:datesView};
 const room=html=>{$('roomBody').innerHTML=html};
 
 // ---- the whole month ----
@@ -1432,13 +1487,13 @@ function monthView(){
 }
 
 // ---- the fortune of each month, twelve months from now ----
-let at=0; // which of the twelve is open
+let at=0,from=null; // which of the twelve is open, and the month they start with when not this one
 const paws=(l,n=5)=>`<span class="rate" role="img" aria-label="${l} จาก ${n}">${Array.from({length:n},(_,i)=>i<l?print():print().replace('<svg','<svg class="off"')).join('')}</span>`;
 const addTime=t=>saved.t?'':`<button class="more" data-go="me">${line('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>')}<span><b>ใส่เวลาเกิด</b>${t}</span></button>`;
 const chips=list=>`<div class="chips">${list.map(d=>{const c=INK[Duang.weekday(d)];return `<button data-day="${diff(d)}" aria-label="วัน${DAYS[Duang.weekday(d)]}ที่ ${d.d} ${MONTHS[d.m-1]}" style="background:${c[0]};color:${c[1]}">${d.d}</button>`}).join('')}</div>`;
 function yearView(){
   if(!saved)return room(noBirth);
-  const list=Astro.year(saved,today),f=list[at],c=Tarot.CARDS[f.card],n=new Date(Date.UTC(f.y,f.m,0)).getUTCDate(),up=f.list.filter(x=>x.score>.3).length,down=f.list.filter(x=>x.score<-.3).length;
+  const list=Astro.year(saved,from||today),f=list[at],c=Tarot.CARDS[f.card],n=new Date(Date.UTC(f.y,f.m,0)).getUTCDate();
   const days=Array.from({length:n},(_,i)=>({y:f.y,m:f.m,d:i+1})).filter(d=>diff(d)>=0).map(d=>({...d,mood:Duang.read(saved,d).mood})),good=days.filter(d=>d.mood===2).slice(0,8),low=days.filter(d=>d.mood<0).slice(0,8);
   room(`<div class="twelve" role="group" aria-label="เลือกเดือน">${list.map((x,i)=>`<button data-at="${i}" aria-pressed="${i===at}" aria-label="${MONTHS[x.m-1]} ${x.y+543} ${x.level} จาก 5" style="--l:${x.level}"><i>${print('#fff')}</i><span>${SHORT[x.m-1]}</span></button>`).join('')}</div>
   <div class="duo">${Tarot.art(f.card,CAT)}<div aria-live="polite"><small>${MONTHS[f.m-1]} ${f.y+543}</small><h2>${f.head}</h2><p>${f.text}</p>${paws(f.level)}</div></div>
@@ -1447,10 +1502,31 @@ function yearView(){
   ${good.length?`<h2>วันเด่นของเดือน</h2>${chips(good)}`:''}
   ${low.length?`<h2>วันที่ควรพัก</h2>${chips(low)}`:''}
   ${f.back?`<p class="tip"><b>พุธถอยหลัง ${f.back[0]===f.back[1]?`วันที่ ${f.back[0]}`:`${f.back[0]} ถึง ${f.back[1]}`} ${SHORT[f.m-1]}</b>อ่านสัญญาและข้อความซ้ำอีกรอบ</p>`:''}
-  <details class="kind"><summary><span><b>แต่ละศาสตร์ว่ายังไง</b><small>${[up&&`หนุน ${up}`,down&&`ระวัง ${down}`,f.list.length-up-down&&`กลาง ${f.list.length-up-down}`].filter(Boolean).join(' ')}</small></span></summary>
-  <ul class="four">${f.list.map(x=>{const k=x.score>.3?1:x.score<-.3?-1:0;return `<li>${print(k>0?'#F29A9E':k<0?'#96939B':'#D9B9A8',k<0)}<div><em>${k>0?'หนุน':k<0?'ระวัง':'กลาง'}</em><b>${x.name}</b><p>${x.fact}<br>${x.text}</p></div></li>`}).join('')}<li>${print('#F29A9E')}<div><b>ไพ่เดือน</b><p>${c.th}<br>${c.month}</p></div></li></ul></details>
+  ${voicesOf(f.list,`<li>${print('#F29A9E')}<div><b>ไพ่เดือน</b><p>${c.th}<br>${c.month}</p></div></li>`)}
+  <button class="wide soft" data-toyear="${f.y}">ดูดวงทั้งปี ${f.y+543}</button>
   ${addTime('เพิ่มลัคนาและฤกษ์อินเดียในดวงเดือน')}
   <p class="note">คิดจากวันเกิดของคุณกับดาวกลางเดือน อ่านเพื่อความสบายใจ เรื่องเงินและสุขภาพถามคนที่รู้จริง</p>`);
+}
+
+// ---- the whole year ----
+const thisYear=()=>today.m===12?today.y+1:today.y; // in December people look at the next one
+let yearAt=null;
+const voicesOf=(list,last)=>{const up=list.filter(x=>x.score>.3).length,down=list.filter(x=>x.score<-.3).length;return `<details class="kind"><summary><span><b>แต่ละศาสตร์ว่ายังไง</b><small>${[up&&`หนุน ${up}`,down&&`ระวัง ${down}`,list.length-up-down&&`กลาง ${list.length-up-down}`].filter(Boolean).join(' ')}</small></span></summary>
+  <ul class="four">${list.map(x=>{const k=x.score>.3?1:x.score<-.3?-1:0;return `<li>${print(k>0?'#F29A9E':k<0?'#96939B':'#D9B9A8',k<0)}<div><em>${k>0?'หนุน':k<0?'ระวัง':'กลาง'}</em><b>${x.name}</b><p>${x.fact}<br>${x.text}</p></div></li>`}).join('')}${last}</ul></details>`};
+function wholeView(){
+  if(!saved)return room(noBirth);
+  const y=yearAt??=thisYear(),f=Astro.whole(saved,y),c=Tarot.CARDS[f.card],short=a=>a.map(m=>SHORT[m-1]).join(' ');
+  room(`<div class="years" role="group" aria-label="เลือกปี">${[thisYear(),thisYear()+1].map(n=>`<button data-y="${n}" aria-pressed="${n===y}">${n+543}</button>`).join('')}</div>
+  <div class="duo">${Tarot.art(f.card,CAT)}<div aria-live="polite"><small>ดวงปี ${y+543}</small><h2>${f.head}</h2><p>${f.text}</p>${paws(f.level)}</div></div>
+  <p class="tip clash${f.clash?' hit':''}"><b>${f.clash?(f.clash.direct?'ปีชงตรง':'ปีชงร่วม'):'ปีนี้ไม่ชง'}</b>คนปี${f.animal} ในปี${f.of} ${f.clash?f.clash.text.replace(/^ชง(ตรง|ร่วม) /,''):'สบายใจได้ ไม่ต้องแก้ชง'}${f.late?`<br>บางตำรานับคุณเป็นปี${f.late}`:''}</p>
+  <ul class="topics">${f.topics.map(t=>`<li><b>${t.name}${paws(t.level)}</b><p>${t.text}</p><p class="when"><span><i>เด่น</i>${short(t.best)}</span><span><i>เบามือ</i>${short(t.slow)}</span></p></li>`).join('')}</ul>
+  <h2>สิบสองเดือนของปี</h2><p class="sub">แตะเดือนเพื่อดูละเอียด</p>
+  <div class="twelve">${f.months.map(x=>`<button data-month="${x.m}" aria-label="${MONTHS[x.m-1]} ${x.level} จาก 5" style="--l:${x.level}"><i>${print('#fff')}</i><span>${SHORT[x.m-1]}</span></button>`).join('')}</div>
+  <div class="bestof"><div><b>เดือนเด่น</b>${f.best.map(m=>MONTHS[m-1]).join('<br>')}</div><div><b>เดือนเบามือ</b>${f.slow.map(m=>MONTHS[m-1]).join('<br>')}</div></div>
+  <button class="wide" data-go="shareYear">แชร์ดวงปี ${y+543}</button>
+  ${voicesOf(f.list,`<li>${print('#F29A9E')}<div><b>ไพ่ปี</b><p>${c.th}<br>${c.year}</p></div></li>`)}
+  ${addTime('เพิ่มลัคนา ฤกษ์อินเดีย และจื่อเวยในดวงปี')}
+  <p class="note">แบบจีนเริ่มปี${f.of}วันที่ 4 กุมภาพันธ์ แบบอื่นนับจากมกราคม อ่านเพื่อความสบายใจ เรื่องเงินและสุขภาพถามคนที่รู้จริง</p>`);
 }
 
 // ---- ten kinds of astrology ----
@@ -1591,13 +1667,17 @@ $('roomBody').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const s=b.dataset;
   if(s.day!==undefined||s.away!==undefined){off=+(s.day??s.away);show('cal');render();return}
   if(s.at!==undefined){at=+s.at;yearView();return $('roomBody').querySelector(`[data-at="${at}"]`).focus({preventScroll:true})}
+  if(s.y!==undefined){yearAt=+s.y;wholeView();return $('roomBody').querySelector(`[data-y="${yearAt}"]`).focus({preventScroll:true})}
+  if(s.month!==undefined){from={y:yearAt,m:1,d:1};at=s.month-1;return show('year')}
+  if(s.toyear!==undefined){yearAt=Math.min(Math.max(+s.toyear,thisYear()),thisYear()+1);return show('newyear')}
   if(s.birth)return showCard(Tarot.birth(saved),'ไพ่ประจำตัว','birth');
   if(s.who!==undefined){who=+s.who;return pairView()}
   if(s.card!==undefined)return showCard(+s.card,'เก็บเมื่อ '+(([y,m,d])=>`${+d} ${SHORT[m-1]} ${+y+543}`)(album[s.card].split('-')),'day');
   if(s.del!==undefined)return sure(b,'ลบ?',()=>{dates.splice(+s.del,1);store('dates',dates);render();datesView()});
   const turn=n=>{const k=seen.y*12+seen.m-1+n;seen={y:Math.floor(k/12),m:k%12+1};monthView()};
   ({me:askBirth,toYear:()=>show('year'),
-    shareMonth:async()=>{const f=Astro.year(saved,today)[at],c=INK[Duang.weekday(today)];await offer(await poster({n:f.card,wall:c[0],ink:c[1],small:`ดวงเดือน${MONTHS[f.m-1]} ${f.y+543}`,title:f.head,text:f.text+' '+[...f.topics].sort((a,b)=>b.level-a.level)[0].text}),'ดวงเดือน'+MONTHS[f.m-1],`cheekwan-${f.y}-${f.m}.png`)},
+    shareYear:async()=>{const f=Astro.whole(saved,yearAt),c=INK[Duang.weekday(today)];await offer(await poster({n:f.card,wall:c[0],ink:c[1],small:`ดวงปี ${f.y+543}`,title:f.head,text:f.text+' '+[...f.topics].sort((a,b)=>b.level-a.level)[0].text}),`ดวงปี ${f.y+543}`,`cheekwan-${f.y}.png`)},
+    shareMonth:async()=>{const f=Astro.year(saved,from||today)[at],c=INK[Duang.weekday(today)];await offer(await poster({n:f.card,wall:c[0],ink:c[1],small:`ดวงเดือน${MONTHS[f.m-1]} ${f.y+543}`,title:f.head,text:f.text+' '+[...f.topics].sort((a,b)=>b.level-a.level)[0].text}),'ดวงเดือน'+MONTHS[f.m-1],`cheekwan-${f.y}-${f.m}.png`)},
     prev:()=>{turn(-1);$('roomBody').querySelector('[data-go=prev]').focus({preventScroll:true})},next:()=>{turn(1);$('roomBody').querySelector('[data-go=next]').focus({preventScroll:true})},
     addPerson:()=>edit('person'),editPerson:()=>edit('person',who),addDate:()=>edit('date'),
     dropPerson:()=>sure(b,'แตะอีกครั้งเพื่อลบ',()=>{people.splice(who,1);who=0;store('people',people);render();pairView()}),
@@ -1606,7 +1686,8 @@ $('roomBody').addEventListener('click',e=>{
     sharePair:async()=>{const p=people[who],c=INK[Duang.weekday(today)];await offer(await poster({n:lastPair.card,wall:c[0],ink:c[1],small:`ฉันกับ${p.name}`,title:lastPair.head,text:lastPair.text}),'ไพ่คู่ของเรา','cheekwan-pair.png')}
   })[s.go]?.();
 });
-const TILES=[['year','ดวงรายเดือน','<rect x="3" y="18" width="7" height="12" rx="3" fill="#F8B4B4"/><rect x="13.500" y="11" width="7" height="19" rx="3" fill="#F4C531"/><rect x="24" y="4" width="7" height="26" rx="3" fill="#3FA268"/>'],
+const TILES=[['newyear','ดวงปี','<path d="M17 2v5M5.500 7l3.500 3.500M28.500 7 25 10.500M2 18h4M28 18h4" fill="none" stroke-width="2.800"/><path d="M7 25a10 10 0 0 1 20 0Z" fill="#F4C531"/><path d="M3 25h28v5H3Z" fill="#DB4049"/>'],
+ ['year','ดวงรายเดือน','<rect x="3" y="18" width="7" height="12" rx="3" fill="#F8B4B4"/><rect x="13.500" y="11" width="7" height="19" rx="3" fill="#F4C531"/><rect x="24" y="4" width="7" height="26" rx="3" fill="#3FA268"/>'],
  ['every','ทุกศาสตร์',KIND.lagna],
  ['month','ทั้งเดือน','<rect x="4" y="6" width="26" height="24" rx="6" fill="#fff"/><path d="M4 14V12q0-6 6-6h14q6 0 6 6v2Z" fill="#DB4049"/><path d="M11 3.500v5M23 3.500v5M10.500 19.500h.01M17 19.500h.01M23.500 19.500h.01M10.500 25h.01M17 25h.01" fill="none" stroke-width="3.200"/>'],
  ['pair','ดวงคู่','<path d="M13 27C6 22 3 18 3 13.500a5.300 5.300 0 0 1 10-2.300 5.300 5.300 0 0 1 10 2.300C23 18 20 22 13 27Z" fill="#F08BB0"/><path d="M23 31c-5-3.500-7.500-6.500-7.500-10a4 4 0 0 1 7.500-1.700 4 4 0 0 1 7.500 1.700c0 3.500-2.500 6.500-7.500 10Z" fill="#F4C531"/>'],
@@ -1616,7 +1697,7 @@ const TILES=[['year','ดวงรายเดือน','<rect x="3" y="18" wid
  ['share','แชร์การ์ด','<rect x="5" y="12" width="24" height="18" rx="6" fill="#3FA268"/><path d="M17 22V4M11.500 9 17 3.500 22.500 9" fill="none" stroke-width="2.600"/>']];
 $('tiles').innerHTML=TILES.map(([id,t,d])=>`<button data-go="${id}" aria-pressed="false">${HALF}${art(d)}${t}</button>`).join('');
 $('goCard').onclick=()=>{$('tiles').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===VIEW));$('box').showModal()};
-$('tiles').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('box').close();if(b.dataset.go==='share')return shareDay();if(b.dataset.go==='month'){const d=VIEW==='cal'?shift(today,off):today;seen={y:d.y,m:d.m}}told=null;at=0;show(b.dataset.go)};
+$('tiles').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('box').close();if(b.dataset.go==='share')return shareDay();if(b.dataset.go==='month'){const d=VIEW==='cal'?shift(today,off):today;seen={y:d.y,m:d.m}}told=null;at=0;from=null;yearAt=null;show(b.dataset.go)};
 $('boxClose').onclick=()=>$('box').close();
 
 // ---- a tarot card as a picture to share, 1080 x 1350 ----
